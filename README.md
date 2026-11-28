@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.59**
+Current version: **0.2.60**
 
 ## Install
 
@@ -325,7 +325,16 @@ COMMANDS
                          --confirm          The user said yes to this preview. Without it, nothing is sent.
   announce-cancel      Cancel an announcement. One already sending stops; what went out stays out.
                          --id               The announcement id. (required)
-  scheduled            Messages scheduled for later, and what became of them.
+  scheduled            Messages scheduled for later, and what became of them: latest first, a page of up to 1,000 with `total` and `next_cursor`, --all for every page, or --id for one.
+                         --id               One scheduled message, with its status and sent_message_id.
+                         --status           Only these, comma-separated: pending, sending, sent, cancelled, failed.
+                         --from             Only those due at or after this time (RFC 3339).
+                         --to               Only those due before this time (RFC 3339).
+                         --recipient        Only those to this phone number or email.
+                         --order            `newest` (default) or `soonest`.
+                         --limit            1 to 1000 a page; 500 by default.
+                         --cursor           The next_cursor of the page before.
+                         --all              Every page, followed to the end, as one list.
   schedule             Schedule one message for later. Pick a time that suits the recipient where they are.
                          --to               Phone number or Apple ID email. (required)
                          --text             The message. (required)
@@ -460,8 +469,16 @@ COMMANDS
   list-create          Make a list.
                          --name             Unique in this project. (required)
                          --description      What it is for.
-  list-members         Who is on a list, newest first.
+  list-members         Who is on a list, newest first: a page of up to 1,000 with `total` and `next_cursor`, or with --all every member.
                          --list             List id or name. (required)
+                         --limit            1 to 1000 a page; 500 by default.
+                         --cursor           The next_cursor of the page before.
+                         --all              Every page, followed to the end, as one list.
+  tag-people           Who carries a tag, newest first: a page of up to 1,000 with `total` and `next_cursor`, or with --all everybody.
+                         --tag              The tag. (required)
+                         --limit            1 to 1000 a page; 500 by default.
+                         --cursor           The next_cursor of the page before.
+                         --all              Every page, followed to the end, as one list.
   list-add             Add people to a list. If an automation starts on this list, each new person is messaged, so that needs confirm after the user says yes.
                          --list             List id or name. (required)
                          --handles          Phone numbers or emails, separated by commas. (required)

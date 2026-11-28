@@ -157,8 +157,11 @@ the hours waits until they next open, and first contacts are still paced inside 
 
 Lists and tags: `mb lists`,
 `mb list-create --name Spring`, `mb list-add --list Spring --handles +1555...,+1555...`,
-`mb tags`, `mb tag --tag vip --handles +1555...`, `mb untag`, `mb list-remove`. What is
-queued or running: `mb announcements`, `mb scheduled`, `mb automation-runs --id <id>`.
+`mb tags`, `mb tag --tag vip --handles +1555...`, `mb untag`, `mb list-remove`. Who is on
+one: `mb list-members --list Spring --all`, `mb tag-people --tag vip --all` (without `--all`,
+one page of `--limit` up to 1000, then `--cursor <next_cursor>`). What is queued or running:
+`mb announcements`, `mb scheduled` (`--status pending`, `--from`/`--to`, `--recipient`,
+`--all`, or `--id <id>` for one), `mb automation-runs --id <id>`.
 
 How an automation is doing, and which of its texts got the replies:
 
@@ -805,7 +808,17 @@ Cancel an announcement. One already sending stops; what went out stays out.
 
 ### mb scheduled
 
-Messages scheduled for later, and what became of them.
+Messages scheduled for later, and what became of them: latest first, a page of up to 1,000 with `total` and `next_cursor`, --all for every page, or --id for one.
+
+- `--id <string>` One scheduled message, with its status and sent_message_id.
+- `--status <string>` Only these, comma-separated: pending, sending, sent, cancelled, failed.
+- `--from <string>` Only those due at or after this time (RFC 3339).
+- `--to <string>` Only those due before this time (RFC 3339).
+- `--recipient <string>` Only those to this phone number or email.
+- `--order <string>` `newest` (default) or `soonest`.
+- `--limit <number>` 1 to 1000 a page; 500 by default.
+- `--cursor <string>` The next_cursor of the page before.
+- `--all` Every page, followed to the end, as one list.
 
 ### mb schedule
 
@@ -1032,9 +1045,21 @@ Make a list.
 
 ### mb list-members
 
-Who is on a list, newest first.
+Who is on a list, newest first: a page of up to 1,000 with `total` and `next_cursor`, or with --all every member.
 
 - `--list <string>` Required. List id or name.
+- `--limit <number>` 1 to 1000 a page; 500 by default.
+- `--cursor <string>` The next_cursor of the page before.
+- `--all` Every page, followed to the end, as one list.
+
+### mb tag-people
+
+Who carries a tag, newest first: a page of up to 1,000 with `total` and `next_cursor`, or with --all everybody.
+
+- `--tag <string>` Required. The tag.
+- `--limit <number>` 1 to 1000 a page; 500 by default.
+- `--cursor <string>` The next_cursor of the page before.
+- `--all` Every page, followed to the end, as one list.
 
 ### mb list-add
 
@@ -1074,4 +1099,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.59 911d69b7dd4254a0 -->
+<!-- mb skill 0.2.60 530513cddd1de70b -->
