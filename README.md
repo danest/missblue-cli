@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.60**
+Current version: **0.2.61**
 
 ## Install
 
@@ -316,7 +316,8 @@ COMMANDS
                          --time-zone        The zone --at was chosen in, like America/Chicago. Shown in the console.
                          --reply-window-hours How long a reply still counts as a reply to it. 1 to 720, 72 by default.
                          --text-b           An A/B test: version B of the message. --text is version A. Each person gets one.
-                         --text-c           Version C, with --text-b, for an A/B/C test.
+                         --text-c           Version C, with --text-b, for an A/B test.
+                         --versions         Versions B onward, for a test of up to ten (A to J) with --text as A: a JSON list of texts, like '["B", "C", "D"]'. Instead of --text-b/--text-c.
                          --weights          Each version's share of the list, in percent, A first: 50,30,20. An even split unless given.
                          --test-first       Send the versions to this share of the list first, like 20%, then the rest the one with the best reply rate. 5% to 50%.
                          --pick-after       With --test-first: how long after the test has gone out to pick, like 4h. 1h to 72h, 4h by default.
@@ -381,9 +382,11 @@ COMMANDS
                          --follow-up-anyway Send the follow-up whether or not they replied.
                          --text-b           An A/B test: version B of the first message. --text is version A. Each person gets one version, and keeps it for the follow-up.
                          --text-c           Version C of the first message, with --text-b.
+                         --versions         Versions B onward, for a test of up to ten (A to J) with --text as A: a JSON list of texts, like '["B", "C", "D"]'. Instead of --text-b/--text-c.
                          --weights          Each version's share of new people, in percent, A first: 50,30,20. Also the follow-up's when it has as many versions. An even split unless given.
                          --follow-up-b      Version B of the follow-up. People on B hear it; anybody on C hears A where there is no C.
                          --follow-up-c      Version C of the follow-up, with --follow-up-b.
+                         --follow-up-versions Versions B onward of the follow-up, as --versions is for the first message.
                          --from             Number id it sends from. A list or tag automation without one sends from Auto: each person gets the best of this project's numbers.
                          --stop-on-reply    End a person's run as soon as they reply. On unless you pass --stop-on-reply false.
                          --allow-repeat     Let the same person go through it more than once.
@@ -410,9 +413,11 @@ COMMANDS
                          --follow-up-anyway Send the follow-up whether or not they replied.
                          --text-b           An A/B test: version B of the first message, with --text as A. Replaces the steps.
                          --text-c           Version C of the first message, with --text-b.
+                         --versions         Versions B onward, for a test of up to ten (A to J) with --text as A: a JSON list of texts, like '["B", "C", "D"]'. Instead of --text-b/--text-c.
                          --weights          Each version's share of new people, A first: 50,30,20. To change only the weights, use `variant-weights`.
                          --follow-up-b      Version B of the follow-up.
                          --follow-up-c      Version C of the follow-up, with --follow-up-b.
+                         --follow-up-versions Versions B onward of the follow-up, as --versions is for the first message.
                          --from             Number id it sends from, or `auto` for Auto.
                          --stop-on-reply    End a person's run as soon as they reply: true or false. Absent keeps what it has.
                          --allow-repeat     Let the same person go through it more than once.
@@ -450,7 +455,7 @@ COMMANDS
                          --automation       The automation id. Or --announcement.
                          --step             With --automation: the step's number, from 1, as `automation-stats` numbers it.
                          --announcement     The announcement id, instead of --automation.
-                         --letter           The version: A, B or C. (required)
+                         --letter           The version: a letter from A to J. (required)
   variant-weights      Change the weights of an automation's A/B/C test, on the first step with versions (later steps follow its split). They decide the version of people who reach it from now on; anybody already given a version keeps it.
                          --automation       The automation id. (required)
                          --step             The step's number, from 1, as `automation-stats` numbers it. (required)
