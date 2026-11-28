@@ -155,6 +155,13 @@ unless you pass `--days`. What starts it still starts it at any time; a message 
 the hours waits until they next open, and first contacts are still paced inside them.
 `mb automation-update --id <id> --any-time` clears the hours.
 
+Checking a list before texting it: `mb number-check --file leads.csv --out checked.csv` says
+which numbers are real, mobile or landline, and their carrier (a lookup for each never looked
+up, about $0.0015, kept 90 days; `--no-lookup` for free answers only). Landlines and numbers not
+in service are marked so nothing texts them. `mb contact-import --file contacts.csv
+--check-numbers` imports a CSV (a phone column, a name or first_name/last_name column, every
+other column a custom field), skipping numbers that cannot be texted.
+
 Lists and tags: `mb lists`,
 `mb list-create --name Spring`, `mb list-add --list Spring --handles +1555...,+1555...`,
 `mb tags`, `mb tag --tag vip --handles +1555...`, `mb untag`, `mb list-remove`. Who is on
@@ -386,6 +393,22 @@ One person: what they sent, who to, and the messages.
 Sends that failed, or are still waiting for a Mac.
 
 - `--only <string>` `queued` or `failed`.
+
+### mb number-check
+
+Whether numbers are real, mobile or landline, and on which carrier, before texting them: a Telnyx lookup for each never looked up (about $0.0015, kept 90 days, free after), and their shape for the rest. Landlines and numbers not in service are marked so nothing texts them.
+
+- `--handles <string>` Phone numbers, separated by commas. Or --file.
+- `--file <string>` A CSV or text file of numbers: the column named phone, number, mobile or handle, or else the first.
+- `--no-lookup` Only what is already known and the numbers' shapes: free, nothing asked.
+- `--out <string>` Write every row to this CSV file and print the counts.
+
+### mb contact-import
+
+Import contacts from a CSV: a phone (or handle) column and a name (or first_name and last_name) column; every other column is a custom field. Each contact is added to Apple Contacts on the project's lines. With --check-numbers, landlines and numbers not in service are skipped.
+
+- `--file <string>` Required. The CSV, with a header row.
+- `--check-numbers` Check every number first (as number-check) and skip what cannot be texted.
 
 ### mb lookup
 
@@ -1107,4 +1130,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.61 ab868d7966134774 -->
+<!-- mb skill 0.2.62 40244e100fb5e2c5 -->

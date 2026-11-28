@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.61**
+Current version: **0.2.62**
 
 ## Install
 
@@ -150,6 +150,14 @@ COMMANDS
                          --days             How far back to count. 1 to 365, 30 by default.
   problems             Sends that failed, or are still waiting for a Mac.
                          --only             `queued` or `failed`.
+  number-check         Whether numbers are real, mobile or landline, and on which carrier, before texting them: a Telnyx lookup for each never looked up (about $0.0015, kept 90 days, free after), and their shape for the rest. Landlines and numbers not in service are marked so nothing texts them.
+                         --handles          Phone numbers, separated by commas. Or --file.
+                         --file             A CSV or text file of numbers: the column named phone, number, mobile or handle, or else the first.
+                         --no-lookup        Only what is already known and the numbers' shapes: free, nothing asked.
+                         --out              Write every row to this CSV file and print the counts.
+  contact-import       Import contacts from a CSV: a phone (or handle) column and a name (or first_name and last_name) column; every other column is a custom field. Each contact is added to Apple Contacts on the project's lines. With --check-numbers, landlines and numbers not in service are skipped.
+                         --file             The CSV, with a header row. (required)
+                         --check-numbers    Check every number first (as number-check) and skip what cannot be texted.
   lookup               Whether iMessage is known to reach a handle. Answered from your own traffic, not from Apple.
                          --handle           Phone number or Apple ID email. (required)
   typing               Show or hide the typing bubble in a conversation.
