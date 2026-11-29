@@ -162,6 +162,19 @@ in service are marked so nothing texts them. `mb contact-import --file contacts.
 --check-numbers` imports a CSV (a phone column, a name or first_name/last_name column, every
 other column a custom field), skipping numbers that cannot be texted.
 
+Who has been texted and by what: `mb people` lists a project's people (contacts, anybody
+texted or who wrote, list members, tagged) with their texts, replies, campaigns
+(`--campaigns`), tags, line type and carrier. Filters combine: `--never-texted`,
+`--not-texted-since 7d`, `--got automation:<id>`, `--not-got automation:<id>`, `--replied
+true`, `--tag`, `--not-tag`, `--list`, `--line-type mobile`, `--carrier t-mobile`. `--all
+--out people.csv` writes a spreadsheet. `mb people-summary` counts them (texted, never
+texted, replied, opted out, carriers); `mb people-campaigns` says what each automation and
+announcement reached and who wrote back after. `mb person --handle +1555...` is one person
+with every campaign that got them; `--handles +1555...,+1555...` asks about up to 1,000 people
+in one call. `mb people-to-list --to-list "Never texted" --never-texted` puts everybody
+matching on a list in one call (an automation on that list messages them, so it needs
+`--confirm` after the user says yes).
+
 Lists and tags: `mb lists`,
 `mb list-create --name Spring`, `mb list-add --list Spring --handles +1555...,+1555...`,
 `mb tags`, `mb tag --tag vip --handles +1555...`, `mb untag`, `mb list-remove`. Who is on
@@ -412,6 +425,95 @@ Import contacts from a CSV: a phone (or handle) column and a name (or first_name
 
 - `--file <string>` Required. The CSV, with a header row.
 - `--check-numbers` Check every number first (as number-check) and skip what cannot be texted.
+
+### mb people
+
+A project's people, to analyse and make lists from: who was texted and who never was, by which automations, announcements and scheduled messages, who wrote back, their line type and carrier, tags. A page (up to 1,000) or --all; --out writes a CSV. Filters combine.
+
+- `--handles <string>` These people only: numbers or emails, comma-separated (1,000 at most).
+- `--texted <string>` true: texted at least once (a text that reached them); false: never.
+- `--never-texted` Only people never texted (as --texted false).
+- `--texted-since <string>` Last texted at or after: RFC 3339, or 7d, 12h, 30m ago.
+- `--not-texted-since <string>` Not texted since (last texted before it, or never): RFC 3339, or 7d, 12h, 30m.
+- `--replied <string>` true: ever wrote to the project; false: never.
+- `--replied-since <string>` Last wrote at or after: RFC 3339, or 7d, 12h, 30m ago.
+- `--got <string>` Got any of these, comma-separated: automation:<id>, announcement:<id>, scheduled:<id>, or a kind alone (automation, announcement, scheduled, api, console, mac).
+- `--not-got <string>` Got none of these (as --got).
+- `--tag <string>` Carries any of these tags, comma-separated.
+- `--not-tag <string>` Carries none of these tags.
+- `--list <string>` On any of these lists, by id or name.
+- `--not-list <string>` On none of these lists.
+- `--opted-out <string>` true or false.
+- `--line-type <string>` mobile, landline, voip or toll_free, comma-separated (from number checks).
+- `--carrier <string>` The carrier contains this, like t-mobile.
+- `--looked-up <string>` false: never number-checked.
+- `--contact <string>` true: in the address book; false: not.
+- `--search <string>` The number or name contains this.
+- `--campaigns` Each person's campaigns too (what got them, with names).
+- `--limit <number>` 1 to 1000 a page; 500 by default.
+- `--cursor <string>` The next_cursor of the page before.
+- `--all` Every page, followed to the end.
+- `--out <string>` Write every row to this CSV file and print how many.
+
+### mb people-summary
+
+How many of a project's people match the filters (as people takes them): texted, never texted, replied, opted out, contacts, mobile/landline/VoIP, and the top carriers.
+
+- `--handles <string>` These people only: numbers or emails, comma-separated (1,000 at most).
+- `--texted <string>` true: texted at least once (a text that reached them); false: never.
+- `--never-texted` Only people never texted (as --texted false).
+- `--texted-since <string>` Last texted at or after: RFC 3339, or 7d, 12h, 30m ago.
+- `--not-texted-since <string>` Not texted since (last texted before it, or never): RFC 3339, or 7d, 12h, 30m.
+- `--replied <string>` true: ever wrote to the project; false: never.
+- `--replied-since <string>` Last wrote at or after: RFC 3339, or 7d, 12h, 30m ago.
+- `--got <string>` Got any of these, comma-separated: automation:<id>, announcement:<id>, scheduled:<id>, or a kind alone (automation, announcement, scheduled, api, console, mac).
+- `--not-got <string>` Got none of these (as --got).
+- `--tag <string>` Carries any of these tags, comma-separated.
+- `--not-tag <string>` Carries none of these tags.
+- `--list <string>` On any of these lists, by id or name.
+- `--not-list <string>` On none of these lists.
+- `--opted-out <string>` true or false.
+- `--line-type <string>` mobile, landline, voip or toll_free, comma-separated (from number checks).
+- `--carrier <string>` The carrier contains this, like t-mobile.
+- `--looked-up <string>` false: never number-checked.
+- `--contact <string>` true: in the address book; false: not.
+- `--search <string>` The number or name contains this.
+
+### mb person
+
+One of a project's people by number or email: texts, replies, when, line type, carrier, tags, opt-out, and every campaign that got them.
+
+- `--handle <string>` Required. Their number or email, in any form.
+
+### mb people-campaigns
+
+Every automation, announcement and scheduled send of the project: how many people each reached, failed, and how many wrote back after it.
+
+### mb people-to-list
+
+Put everybody matching the filters (as people takes them) on a list, made by name if new. If an automation starts on the list it messages each new person, so that needs --confirm after the user says yes.
+
+- `--to-list <string>` Required. The list: id or name (made if there is none).
+- `--handles <string>` These people only: numbers or emails, comma-separated (1,000 at most).
+- `--texted <string>` true: texted at least once (a text that reached them); false: never.
+- `--never-texted` Only people never texted (as --texted false).
+- `--texted-since <string>` Last texted at or after: RFC 3339, or 7d, 12h, 30m ago.
+- `--not-texted-since <string>` Not texted since (last texted before it, or never): RFC 3339, or 7d, 12h, 30m.
+- `--replied <string>` true: ever wrote to the project; false: never.
+- `--replied-since <string>` Last wrote at or after: RFC 3339, or 7d, 12h, 30m ago.
+- `--got <string>` Got any of these, comma-separated: automation:<id>, announcement:<id>, scheduled:<id>, or a kind alone (automation, announcement, scheduled, api, console, mac).
+- `--not-got <string>` Got none of these (as --got).
+- `--tag <string>` Carries any of these tags, comma-separated.
+- `--not-tag <string>` Carries none of these tags.
+- `--list <string>` On any of these lists, by id or name.
+- `--not-list <string>` On none of these lists.
+- `--opted-out <string>` true or false.
+- `--line-type <string>` mobile, landline, voip or toll_free, comma-separated (from number checks).
+- `--carrier <string>` The carrier contains this, like t-mobile.
+- `--looked-up <string>` false: never number-checked.
+- `--contact <string>` true: in the address book; false: not.
+- `--search <string>` The number or name contains this.
+- `--confirm` Add them although an automation on the list will message them.
 
 ### mb lookup
 
@@ -1136,4 +1238,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.63 ddd6186d5af8bb2d -->
+<!-- mb skill 0.2.64 dcb8e6f948dfb817 -->

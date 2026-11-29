@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.63**
+Current version: **0.2.64**
 
 ## Install
 
@@ -158,6 +158,76 @@ COMMANDS
   contact-import       Import contacts from a CSV: a phone (or handle) column and a name (or first_name and last_name) column; every other column is a custom field. Each contact is added to Apple Contacts on the project's lines. With --check-numbers, landlines and numbers not in service are skipped.
                          --file             The CSV, with a header row. (required)
                          --check-numbers    Check every number first (as number-check) and skip what cannot be texted.
+  people               A project's people, to analyse and make lists from: who was texted and who never was, by which automations, announcements and scheduled messages, who wrote back, their line type and carrier, tags. A page (up to 1,000) or --all; --out writes a CSV. Filters combine.
+                         --handles          These people only: numbers or emails, comma-separated (1,000 at most).
+                         --texted           true: texted at least once (a text that reached them); false: never.
+                         --never-texted     Only people never texted (as --texted false).
+                         --texted-since     Last texted at or after: RFC 3339, or 7d, 12h, 30m ago.
+                         --not-texted-since Not texted since (last texted before it, or never): RFC 3339, or 7d, 12h, 30m.
+                         --replied          true: ever wrote to the project; false: never.
+                         --replied-since    Last wrote at or after: RFC 3339, or 7d, 12h, 30m ago.
+                         --got              Got any of these, comma-separated: automation:<id>, announcement:<id>, scheduled:<id>, or a kind alone (automation, announcement, scheduled, api, console, mac).
+                         --not-got          Got none of these (as --got).
+                         --tag              Carries any of these tags, comma-separated.
+                         --not-tag          Carries none of these tags.
+                         --list             On any of these lists, by id or name.
+                         --not-list         On none of these lists.
+                         --opted-out        true or false.
+                         --line-type        mobile, landline, voip or toll_free, comma-separated (from number checks).
+                         --carrier          The carrier contains this, like t-mobile.
+                         --looked-up        false: never number-checked.
+                         --contact          true: in the address book; false: not.
+                         --search           The number or name contains this.
+                         --campaigns        Each person's campaigns too (what got them, with names).
+                         --limit            1 to 1000 a page; 500 by default.
+                         --cursor           The next_cursor of the page before.
+                         --all              Every page, followed to the end.
+                         --out              Write every row to this CSV file and print how many.
+  people-summary       How many of a project's people match the filters (as people takes them): texted, never texted, replied, opted out, contacts, mobile/landline/VoIP, and the top carriers.
+                         --handles          These people only: numbers or emails, comma-separated (1,000 at most).
+                         --texted           true: texted at least once (a text that reached them); false: never.
+                         --never-texted     Only people never texted (as --texted false).
+                         --texted-since     Last texted at or after: RFC 3339, or 7d, 12h, 30m ago.
+                         --not-texted-since Not texted since (last texted before it, or never): RFC 3339, or 7d, 12h, 30m.
+                         --replied          true: ever wrote to the project; false: never.
+                         --replied-since    Last wrote at or after: RFC 3339, or 7d, 12h, 30m ago.
+                         --got              Got any of these, comma-separated: automation:<id>, announcement:<id>, scheduled:<id>, or a kind alone (automation, announcement, scheduled, api, console, mac).
+                         --not-got          Got none of these (as --got).
+                         --tag              Carries any of these tags, comma-separated.
+                         --not-tag          Carries none of these tags.
+                         --list             On any of these lists, by id or name.
+                         --not-list         On none of these lists.
+                         --opted-out        true or false.
+                         --line-type        mobile, landline, voip or toll_free, comma-separated (from number checks).
+                         --carrier          The carrier contains this, like t-mobile.
+                         --looked-up        false: never number-checked.
+                         --contact          true: in the address book; false: not.
+                         --search           The number or name contains this.
+  person               One of a project's people by number or email: texts, replies, when, line type, carrier, tags, opt-out, and every campaign that got them.
+                         --handle           Their number or email, in any form. (required)
+  people-campaigns     Every automation, announcement and scheduled send of the project: how many people each reached, failed, and how many wrote back after it.
+  people-to-list       Put everybody matching the filters (as people takes them) on a list, made by name if new. If an automation starts on the list it messages each new person, so that needs --confirm after the user says yes.
+                         --to-list          The list: id or name (made if there is none). (required)
+                         --handles          These people only: numbers or emails, comma-separated (1,000 at most).
+                         --texted           true: texted at least once (a text that reached them); false: never.
+                         --never-texted     Only people never texted (as --texted false).
+                         --texted-since     Last texted at or after: RFC 3339, or 7d, 12h, 30m ago.
+                         --not-texted-since Not texted since (last texted before it, or never): RFC 3339, or 7d, 12h, 30m.
+                         --replied          true: ever wrote to the project; false: never.
+                         --replied-since    Last wrote at or after: RFC 3339, or 7d, 12h, 30m ago.
+                         --got              Got any of these, comma-separated: automation:<id>, announcement:<id>, scheduled:<id>, or a kind alone (automation, announcement, scheduled, api, console, mac).
+                         --not-got          Got none of these (as --got).
+                         --tag              Carries any of these tags, comma-separated.
+                         --not-tag          Carries none of these tags.
+                         --list             On any of these lists, by id or name.
+                         --not-list         On none of these lists.
+                         --opted-out        true or false.
+                         --line-type        mobile, landline, voip or toll_free, comma-separated (from number checks).
+                         --carrier          The carrier contains this, like t-mobile.
+                         --looked-up        false: never number-checked.
+                         --contact          true: in the address book; false: not.
+                         --search           The number or name contains this.
+                         --confirm          Add them although an automation on the list will message them.
   lookup               Whether iMessage is known to reach a handle. Answered from your own traffic, not from Apple.
                          --handle           Phone number or Apple ID email. (required)
   typing               Show or hide the typing bubble in a conversation.
