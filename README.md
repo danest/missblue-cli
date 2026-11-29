@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.62**
+Current version: **0.2.63**
 
 ## Install
 
@@ -475,9 +475,12 @@ COMMANDS
                          --variant          Only replies to this version of the text, for A/B/C tests.
                          --limit            How many to show. 1 to 100, 25 by default.
                          --cursor           `next_cursor` from the page before, for the next page.
-  automation-stop      Take one person out of one automation. Everybody else carries on.
-                         --id               The automation id. (required)
-                         --handle           Their phone number or email. (required)
+  automation-stop      Take people out of automations: one person from one (--id --handle), or a list from every automation they are in (--handles or --file, and --id to narrow), calling off what each had waiting. Everybody else carries on.
+                         --id               The automation id, or several separated by commas (not --id repeated). Absent: every automation of the project.
+                         --handle           One person's phone number or email.
+                         --handles          Several, separated by commas.
+                         --file             A CSV or text file of numbers (the phone column, or the first).
+                         --reason           Why, as each run will say. Default: removed from its flows by hand.
   lists                Lists in this project, and how many people are on each.
   list-create          Make a list.
                          --name             Unique in this project. (required)

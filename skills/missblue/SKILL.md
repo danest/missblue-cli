@@ -169,6 +169,9 @@ one: `mb list-members --list Spring --all`, `mb tag-people --tag vip --all` (wit
 one page of `--limit` up to 1000, then `--cursor <next_cursor>`). What is queued or running:
 `mb announcements`, `mb scheduled` (`--status pending`, `--from`/`--to`, `--recipient`,
 `--all`, or `--id <id>` for one), `mb automation-runs --id <id>`.
+`mb automation-stop --handles +1555...,+1555...` (or `--file buyers.csv`) takes people out of
+every automation they are in and calls off what each had waiting; add `--id` (one, or several
+separated by commas) to narrow it.
 
 How an automation is doing, and which of its texts got the replies:
 
@@ -1058,10 +1061,13 @@ Which texts got the replies: who answered an automation, what they said and when
 
 ### mb automation-stop
 
-Take one person out of one automation. Everybody else carries on.
+Take people out of automations: one person from one (--id --handle), or a list from every automation they are in (--handles or --file, and --id to narrow), calling off what each had waiting. Everybody else carries on.
 
-- `--id <string>` Required. The automation id.
-- `--handle <string>` Required. Their phone number or email.
+- `--id <string>` The automation id, or several separated by commas (not --id repeated). Absent: every automation of the project.
+- `--handle <string>` One person's phone number or email.
+- `--handles <string>` Several, separated by commas.
+- `--file <string>` A CSV or text file of numbers (the phone column, or the first).
+- `--reason <string>` Why, as each run will say. Default: removed from its flows by hand.
 
 ### mb lists
 
@@ -1130,4 +1136,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.62 40244e100fb5e2c5 -->
+<!-- mb skill 0.2.63 ddd6186d5af8bb2d -->
