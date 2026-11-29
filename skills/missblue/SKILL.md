@@ -114,8 +114,11 @@ and only that flag, for example `--stop-on-reply false` or `--from auto`.
 
 Who an automation leaves out: a new list or tag automation skips anybody who wrote to the
 project in the last 7 days, since they are already talking to you (`--skip-recent-days 14`
-changes it, `off` turns it off). `--exit-tags paid,booked` keeps anybody with one of those
-tags out, and takes them out the moment one is added. `mb setting --name
+changes it, `off` turns it off). `--skip-texted-hours 24` also leaves out anybody the project
+texted in the last 24 hours, or has a text on its way to, so a second campaign does not text
+them again the same day; `mb announce --skip-texted-hours 24` does the same for an
+announcement, skipping them as each comes to be sent. `--exit-tags paid,booked` keeps anybody
+with one of those tags out, and takes them out the moment one is added. `mb setting --name
 one-automation-at-a-time --value on` keeps anybody partway through one automation out of
 list and tag automations until it finishes. Before tagging somebody, or when nothing went
 to them, `mb automation-status --handle +1555...` says which automations they are in, how
@@ -918,6 +921,7 @@ Draft an announcement (one message to many people) and preview it. Sends nothing
 - `--at <string>` When to start, with a UTC offset: 2026-10-02T09:00:00-05:00. Otherwise when sent.
 - `--time-zone <string>` The zone --at was chosen in, like America/Chicago. Shown in the console.
 - `--reply-window-hours <number>` How long a reply still counts as a reply to it. 1 to 720, 72 by default.
+- `--skip-texted-hours <number>` Leave out anybody this project texted in the last this many hours (1 to 720), or has a text on its way to, as each comes to be sent: they are skipped, saying why. Off unless given.
 - `--text-b <string>` An A/B test: version B of the message. --text is version A. Each person gets one.
 - `--text-c <string>` Version C, with --text-b, for an A/B test.
 - `--versions <string>` Versions B onward, for a test of up to ten (A to J) with --text as A: a JSON list of texts, like '["B", "C", "D"]'. Instead of --text-b/--text-c.
@@ -1044,6 +1048,7 @@ Create an automation, switched off. A keyword reply, or a message when somebody 
 - `--stop-on-reply` End a person's run as soon as they reply. On unless you pass --stop-on-reply false.
 - `--allow-repeat` Let the same person go through it more than once.
 - `--skip-recent-days <string>` A list or tag automation leaves out anybody who wrote to this project in the last this many days (1 to 365), since they are already talking to you. `off` turns it off. 7 on a new list or tag automation unless given, except with --file, which is saved as written.
+- `--skip-texted-hours <string>` A list or tag automation leaves out anybody this project texted in the last this many hours (1 to 720), or has a text on its way to, so a second campaign does not text them again the same day. `off` turns it off. Off unless given.
 - `--exit-tags <string>` Tags that keep people out, separated by commas, like paid,booked. It does not start for anybody with one, and anybody in it leaves when one is added, with what it had waiting called off. `none` clears them.
 - `--on-finish-tag <string>` Tag people when their run of this automation ends, like bf_eligible, so an automation started by that tag picks them up. Only runs that end from now on are tagged. `none` turns it off.
 - `--on-finish-if <string>` Whose ends get --on-finish-tag: never_replied (nothing came in from them during the run, or in the day after it ended, so they are tagged a day after they finish; the default), replied, or any.
@@ -1054,7 +1059,7 @@ Create an automation, switched off. A keyword reply, or a message when somebody 
 
 ### mb automation-update
 
-Change an automation. Pass only what changes: --name, --from, --stop-on-reply, --allow-repeat, --skip-recent-days, --exit-tags, --on-finish-tag, --on-finish-if or the hours flags alone keep its trigger and steps; a trigger flag replaces the trigger; --text and the follow-up flags replace the steps; --file replaces the whole thing. People partway through keep their step number.
+Change an automation. Pass only what changes: --name, --from, --stop-on-reply, --allow-repeat, --skip-recent-days, --skip-texted-hours, --exit-tags, --on-finish-tag, --on-finish-if or the hours flags alone keep its trigger and steps; a trigger flag replaces the trigger; --text and the follow-up flags replace the steps; --file replaces the whole thing. People partway through keep their step number.
 
 - `--id <string>` Required. The automation id.
 - `--file <string>` A JSON file with the whole automation, as the API takes it.
@@ -1079,6 +1084,7 @@ Change an automation. Pass only what changes: --name, --from, --stop-on-reply, -
 - `--stop-on-reply` End a person's run as soon as they reply: true or false. Absent keeps what it has.
 - `--allow-repeat` Let the same person go through it more than once.
 - `--skip-recent-days <string>` A list or tag automation leaves out anybody who wrote to this project in the last this many days (1 to 365), since they are already talking to you. `off` turns it off. 7 on a new list or tag automation unless given, except with --file, which is saved as written.
+- `--skip-texted-hours <string>` A list or tag automation leaves out anybody this project texted in the last this many hours (1 to 720), or has a text on its way to, so a second campaign does not text them again the same day. `off` turns it off. Off unless given.
 - `--exit-tags <string>` Tags that keep people out, separated by commas, like paid,booked. It does not start for anybody with one, and anybody in it leaves when one is added, with what it had waiting called off. `none` clears them.
 - `--on-finish-tag <string>` Tag people when their run of this automation ends, like bf_eligible, so an automation started by that tag picks them up. Only runs that end from now on are tagged. `none` turns it off.
 - `--on-finish-if <string>` Whose ends get --on-finish-tag: never_replied (nothing came in from them during the run, or in the day after it ended, so they are tagged a day after they finish; the default), replied, or any.
@@ -1238,4 +1244,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.64 dcb8e6f948dfb817 -->
+<!-- mb skill 0.2.65 cd43bc90c7a1f8ba -->
