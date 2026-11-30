@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.67**
+Current version: **0.2.68**
 
 ## Install
 
@@ -346,9 +346,9 @@ COMMANDS
   project              This project: its numbers, its settings, and your role in it.
   project-rename       Rename this project. Needs a key made by an owner or admin.
                          --name             The new name. (required)
-  setting              Change one project setting: opt-out-detection on or off, auto-typing on or off, one-automation-at-a-time on or off (nobody is started on a list or tag automation while partway through another), links-need-reply on or off (a text with a link is refused to anybody who has never written to this project), or sender-routing single or round-robin. Turning opt-out detection off, and sender routing, need a key made by an owner or admin.
-                         --name             opt-out-detection, auto-typing, one-automation-at-a-time, links-need-reply or sender-routing. (required)
-                         --value            on or off; single or round-robin for sender-routing. (required)
+  setting              Change one project setting: opt-out-detection on or off, auto-typing on or off, one-automation-at-a-time on or off (nobody is started on a list or tag automation while partway through another), links-need-reply on or off (a text with a link is refused to anybody who has never written to this project), waiting-alert in minutes or off (tell the project's webhooks, as conversation.waiting, about somebody who has waited that long for a reply), or sender-routing single or round-robin. Turning opt-out detection off, and sender routing, need a key made by an owner or admin.
+                         --name             opt-out-detection, auto-typing, one-automation-at-a-time, links-need-reply, waiting-alert or sender-routing. (required)
+                         --value            on or off; single or round-robin for sender-routing; minutes (5 to 1440) or off for waiting-alert. (required)
   link-tagging         How this project's links are tagged with where they came from (UTM), so its site can tell which text, announcement or flow step sent a visitor. With no flags it shows the setting. Only links to the project's own --domains are tagged; a parameter a link already has is kept; nothing personal goes in the address. Changing it needs a key made by an owner or admin.
                          --on               Tag links. The first time, give --domains as well.
                          --off              Stop tagging links. The rest of the setting is kept.

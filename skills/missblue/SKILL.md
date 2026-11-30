@@ -121,6 +121,12 @@ buyer out of the project's automations and `--tag` tags them:
     mb conversions-summary --from 2026-11-24     # what texts sold, by automation and announcement
     mb conversions --source none                 # purchases no text was credited with
 
+Who is waiting on a reply (`mb threads --unreplied`) leaves out conversations whose last message
+needs no answer (a reaction, "ok", "thanks", "I'm driving") and ones somebody resolved. To have
+the project's webhooks told (`conversation.waiting`) when somebody has waited 15 minutes:
+
+    mb setting --name waiting-alert --value 15
+
 A list or tag automation sends from Auto unless you pass `--from <number id>`: each person
 gets the best of the project's numbers when their first message goes. A reply ends that
 person's run (`--stop-on-reply false` keeps it going). The follow-up only goes to people who
@@ -814,10 +820,10 @@ Rename this project. Needs a key made by an owner or admin.
 
 ### mb setting
 
-Change one project setting: opt-out-detection on or off, auto-typing on or off, one-automation-at-a-time on or off (nobody is started on a list or tag automation while partway through another), links-need-reply on or off (a text with a link is refused to anybody who has never written to this project), or sender-routing single or round-robin. Turning opt-out detection off, and sender routing, need a key made by an owner or admin.
+Change one project setting: opt-out-detection on or off, auto-typing on or off, one-automation-at-a-time on or off (nobody is started on a list or tag automation while partway through another), links-need-reply on or off (a text with a link is refused to anybody who has never written to this project), waiting-alert in minutes or off (tell the project's webhooks, as conversation.waiting, about somebody who has waited that long for a reply), or sender-routing single or round-robin. Turning opt-out detection off, and sender routing, need a key made by an owner or admin.
 
-- `--name <string>` Required. opt-out-detection, auto-typing, one-automation-at-a-time, links-need-reply or sender-routing.
-- `--value <string>` Required. on or off; single or round-robin for sender-routing.
+- `--name <string>` Required. opt-out-detection, auto-typing, one-automation-at-a-time, links-need-reply, waiting-alert or sender-routing.
+- `--value <string>` Required. on or off; single or round-robin for sender-routing; minutes (5 to 1440) or off for waiting-alert.
 
 ### mb link-tagging
 
@@ -1304,4 +1310,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.67 c6bffa80e47c62b7 -->
+<!-- mb skill 0.2.68 6d6ee217a63e0794 -->
