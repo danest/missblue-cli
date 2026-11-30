@@ -127,6 +127,11 @@ the project's webhooks told (`conversation.waiting`) when somebody has waited 15
 
     mb setting --name waiting-alert --value 15
 
+A flow can answer the replies it expects at once (a yes, a no, a price question), leaving the rest
+to a person. Each rule answers a person once; a stop never matches:
+
+    mb automation-update --id <id> --reply-rules '[{"name":"yes","when":"yes","after_step":1,"reply":"Here you go: {{ link }}"},{"name":"price","when":"any_of","words":["price","how much","cost"],"reply":"It is $99 for the month."}]'
+
 A list or tag automation sends from Auto unless you pass `--from <number id>`: each person
 gets the best of the project's numbers when their first message goes. A reply ends that
 person's run (`--stop-on-reply false` keeps it going). The follow-up only goes to people who
@@ -1113,7 +1118,7 @@ Create an automation, switched off. A keyword reply, or a message when somebody 
 
 ### mb automation-update
 
-Change an automation. Pass only what changes: --name, --from, --stop-on-reply, --allow-repeat, --skip-recent-days, --skip-texted-hours, --exit-tags, --on-finish-tag, --on-finish-if or the hours flags alone keep its trigger and steps; a trigger flag replaces the trigger; --text and the follow-up flags replace the steps; --file replaces the whole thing. People partway through keep their step number.
+Change an automation. Pass only what changes: --name, --from, --stop-on-reply, --allow-repeat, --skip-recent-days, --skip-texted-hours, --exit-tags, --on-finish-tag, --on-finish-if, --reply-rules or the hours flags alone keep its trigger and steps; a trigger flag replaces the trigger; --text and the follow-up flags replace the steps; --file replaces the whole thing. People partway through keep their step number.
 
 - `--id <string>` Required. The automation id.
 - `--file <string>` A JSON file with the whole automation, as the API takes it.
@@ -1141,6 +1146,7 @@ Change an automation. Pass only what changes: --name, --from, --stop-on-reply, -
 - `--skip-texted-hours <string>` A list or tag automation leaves out anybody this project texted in the last this many hours (1 to 720), or has a text on its way to, so a second campaign does not text them again the same day. `off` turns it off. Off unless given.
 - `--exit-tags <string>` Tags that keep people out, separated by commas, like paid,booked. It does not start for anybody with one, and anybody in it leaves when one is added, with what it had waiting called off. `none` clears them.
 - `--on-finish-tag <string>` Tag people when their run of this automation ends, like bf_eligible, so an automation started by that tag picks them up. Only runs that end from now on are tagged. `none` turns it off.
+- `--reply-rules <string>` What it answers at once when somebody it texted writes back: a JSON array of rules, @file.json, or none. Each rule is {"name": "yes", "when": "yes" | "no" | "any_of", "words": [...] (any_of), "after_step": 1 (optional), "reply": "text"}. A stop never matches; each rule answers a person once.
 - `--on-finish-if <string>` Whose ends get --on-finish-tag: never_replied (nothing came in from them during the run, or in the day after it ended, so they are tagged a day after they finish; the default), replied, or any.
 - `--hours <string>` Only send between these times, like 08:00-18:00 or 9am-5pm. Keeps its zone and days unless you change them.
 - `--time-zone <string>` The zone its hours are in, like America/Chicago. Eastern (America/New_York) for new hours unless given.
@@ -1310,4 +1316,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.68 6d6ee217a63e0794 -->
+<!-- mb skill 0.2.69 6d283ec5d9a76223 -->

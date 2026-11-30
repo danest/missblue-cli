@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.68**
+Current version: **0.2.69**
 
 ## Install
 
@@ -497,7 +497,7 @@ COMMANDS
                          --time-zone        The zone --hours are in, like America/Chicago. Eastern (America/New_York) unless given.
                          --days             The days it sends on, with --hours: mon-fri, mon,wed,fri or weekends. Every day unless given.
                          --any-time         Send at any hour, with no --hours. The default.
-  automation-update    Change an automation. Pass only what changes: --name, --from, --stop-on-reply, --allow-repeat, --skip-recent-days, --skip-texted-hours, --exit-tags, --on-finish-tag, --on-finish-if or the hours flags alone keep its trigger and steps; a trigger flag replaces the trigger; --text and the follow-up flags replace the steps; --file replaces the whole thing. People partway through keep their step number.
+  automation-update    Change an automation. Pass only what changes: --name, --from, --stop-on-reply, --allow-repeat, --skip-recent-days, --skip-texted-hours, --exit-tags, --on-finish-tag, --on-finish-if, --reply-rules or the hours flags alone keep its trigger and steps; a trigger flag replaces the trigger; --text and the follow-up flags replace the steps; --file replaces the whole thing. People partway through keep their step number.
                          --id               The automation id. (required)
                          --file             A JSON file with the whole automation, as the API takes it.
                          --name             A new name.
@@ -524,6 +524,7 @@ COMMANDS
                          --skip-texted-hours A list or tag automation leaves out anybody this project texted in the last this many hours (1 to 720), or has a text on its way to, so a second campaign does not text them again the same day. `off` turns it off. Off unless given.
                          --exit-tags        Tags that keep people out, separated by commas, like paid,booked. It does not start for anybody with one, and anybody in it leaves when one is added, with what it had waiting called off. `none` clears them.
                          --on-finish-tag    Tag people when their run of this automation ends, like bf_eligible, so an automation started by that tag picks them up. Only runs that end from now on are tagged. `none` turns it off.
+                         --reply-rules      What it answers at once when somebody it texted writes back: a JSON array of rules, @file.json, or none. Each rule is {"name": "yes", "when": "yes" | "no" | "any_of", "words": [...] (any_of), "after_step": 1 (optional), "reply": "text"}. A stop never matches; each rule answers a person once.
                          --on-finish-if     Whose ends get --on-finish-tag: never_replied (nothing came in from them during the run, or in the day after it ended, so they are tagged a day after they finish; the default), replied, or any.
                          --hours            Only send between these times, like 08:00-18:00 or 9am-5pm. Keeps its zone and days unless you change them.
                          --time-zone        The zone its hours are in, like America/Chicago. Eastern (America/New_York) for new hours unless given.
