@@ -215,7 +215,10 @@ one page of `--limit` up to 1000, then `--cursor <next_cursor>`). What is queued
 `--all`, or `--id <id>` for one), `mb automation-runs --id <id>`.
 `mb automation-stop --handles +1555...,+1555...` (or `--file buyers.csv`) takes people out of
 every automation they are in and calls off what each had waiting; add `--id` (one, or several
-separated by commas) to narrow it.
+separated by commas) to narrow it. `mb automation-enroll --id <id> --handles +1555...,+1555...`
+(or `--file`) starts one automation for people now, whatever its trigger, and says for each
+whether it started or why not; `--dry-run` asks without starting anybody. `mb tag` answers
+the same way for every automation the tag starts (`starts`).
 
 How an automation is doing, and which of its texts got the replies:
 
@@ -1239,6 +1242,16 @@ Which texts got the replies: who answered an automation, what they said and when
 - `--limit <number>` How many to show. 1 to 100, 25 by default.
 - `--cursor <string>` `next_cursor` from the page before, for the next page.
 
+### mb automation-enroll
+
+Start an automation for people now, whatever its trigger, and say for each whether it started or why not (already in it, an exit tag, wrote in recently, in another automation). --dry-run says the same and starts nobody.
+
+- `--id <string>` Required. The automation id.
+- `--handle <string>` One person's phone number or email.
+- `--handles <string>` Several, separated by commas.
+- `--file <string>` A CSV or text file of numbers (the phone column, or the first).
+- `--dry-run` Say who would start and why not, starting nobody.
+
 ### mb automation-stop
 
 Take people out of automations: one person from one (--id --handle), or a list from every automation they are in (--handles or --file, and --id to narrow), calling off what each had waiting. Everybody else carries on.
@@ -1316,4 +1329,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.69 6d283ec5d9a76223 -->
+<!-- mb skill 0.2.70 2bf1a73715a12a99 -->
