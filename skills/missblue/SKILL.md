@@ -112,6 +112,15 @@ they had queued, so nothing goes after the deadline:
     mb automation-schedule --id <id> --ends-at none     # clear the end, keep the start
     mb automation-off --id <id> --call-off-queued       # off now, queued texts called off too
 
+When somebody buys, report it so the text that won the sale is credited (the last text the
+project sent them in the 7 days before). Each automation's results and `mb automations` then
+show sales per step and version. Once per order id, so a retry is safe; `--stop-runs` takes the
+buyer out of the project's automations and `--tag` tags them:
+
+    mb conversion --handle +15555550100 --order-id 10423 --amount 747.00 --stop-runs --tag bought
+    mb conversions-summary --from 2026-11-24     # what texts sold, by automation and announcement
+    mb conversions --source none                 # purchases no text was credited with
+
 A list or tag automation sends from Auto unless you pass `--from <number id>`: each person
 gets the best of the project's numbers when their first message goes. A reply ends that
 person's run (`--stop-on-reply false` keeps it going). The follow-up only goes to people who
@@ -465,6 +474,37 @@ A project's people, to analyse and make lists from: who was texted and who never
 - `--cursor <string>` The next_cursor of the page before.
 - `--all` Every page, followed to the end.
 - `--out <string>` Write every row to this CSV file and print how many.
+
+### mb conversion
+
+Report a purchase, so the text that won it is credited: the last text the project sent the buyer within the window (7 days). Once per order_id; sending it again changes nothing. stop_runs takes the buyer out of the project's automations; tag tags them.
+
+- `--handle <string>` Required. The buyer's phone number or email.
+- `--order-id <string>` Required. Your id for the order.
+- `--amount <string>` Required. What it came to, like 747.00.
+- `--currency <string>` Three letters; usd when left out.
+- `--at <string>` When it happened, with its offset (2026-11-30T14:05:00Z); now when left out.
+- `--window-days <number>` How many days back a text can be credited, 1 to 30; 7.
+- `--stop-runs` Take the buyer out of the project's automations, calling off what they had queued.
+- `--tag <string>` Tag the buyer (starts the automations that listen for it).
+
+### mb conversions
+
+The purchases reported, newest first, each with the text it is credited to.
+
+- `--from <string>` From this time or date.
+- `--to <string>` Before this time or date.
+- `--source <string>` Only these: automation:<id>, announcement:<id>, automation, api, console, none (not credited).
+- `--handle <string>` One buyer's.
+- `--limit <number>` How many, 1 to 500; 100.
+- `--cursor <string>` The next_cursor of the page before.
+
+### mb conversions-summary
+
+What texts sold: purchases and revenue, how much of it credited to a text, and by automation, announcement or kind of send, most revenue first.
+
+- `--from <string>` From this time or date.
+- `--to <string>` Before this time or date.
 
 ### mb people-summary
 
@@ -1264,4 +1304,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.66 332c558ed1f503a2 -->
+<!-- mb skill 0.2.67 c6bffa80e47c62b7 -->

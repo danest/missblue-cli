@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.66**
+Current version: **0.2.67**
 
 ## Install
 
@@ -183,6 +183,25 @@ COMMANDS
                          --cursor           The next_cursor of the page before.
                          --all              Every page, followed to the end.
                          --out              Write every row to this CSV file and print how many.
+  conversion           Report a purchase, so the text that won it is credited: the last text the project sent the buyer within the window (7 days). Once per order_id; sending it again changes nothing. stop_runs takes the buyer out of the project's automations; tag tags them.
+                         --handle           The buyer's phone number or email. (required)
+                         --order-id         Your id for the order. (required)
+                         --amount           What it came to, like 747.00. (required)
+                         --currency         Three letters; usd when left out.
+                         --at               When it happened, with its offset (2026-11-30T14:05:00Z); now when left out.
+                         --window-days      How many days back a text can be credited, 1 to 30; 7.
+                         --stop-runs        Take the buyer out of the project's automations, calling off what they had queued.
+                         --tag              Tag the buyer (starts the automations that listen for it).
+  conversions          The purchases reported, newest first, each with the text it is credited to.
+                         --from             From this time or date.
+                         --to               Before this time or date.
+                         --source           Only these: automation:<id>, announcement:<id>, automation, api, console, none (not credited).
+                         --handle           One buyer's.
+                         --limit            How many, 1 to 500; 100.
+                         --cursor           The next_cursor of the page before.
+  conversions-summary  What texts sold: purchases and revenue, how much of it credited to a text, and by automation, announcement or kind of send, most revenue first.
+                         --from             From this time or date.
+                         --to               Before this time or date.
   people-summary       How many of a project's people match the filters (as people takes them): texted, never texted, replied, opted out, contacts, mobile/landline/VoIP, and the top carriers.
                          --handles          These people only: numbers or emails, comma-separated (1,000 at most).
                          --texted           true: texted at least once (a text that reached them); false: never.
