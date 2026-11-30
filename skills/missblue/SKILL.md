@@ -104,6 +104,14 @@ are created switched off:
     mb automation --id <id>          # the steps, and who switching it on reaches
     mb automation-on --id <id>
 
+For a sale or offer with a deadline, give it a start and an end time instead of switching it
+by hand. At its end it switches off, stops everybody partway through, and calls off the texts
+they had queued, so nothing goes after the deadline:
+
+    mb automation-schedule --id <id> --starts-at 2026-12-01T09:00:00-05:00 --ends-at 2026-12-01T23:59:00-05:00
+    mb automation-schedule --id <id> --ends-at none     # clear the end, keep the start
+    mb automation-off --id <id> --call-off-queued       # off now, queued texts called off too
+
 A list or tag automation sends from Auto unless you pass `--from <number id>`: each person
 gets the best of the project's numbers when their first message goes. A reply ends that
 person's run (`--stop-on-reply false` keeps it going). The follow-up only goes to people who
@@ -1103,9 +1111,21 @@ Switch an automation on. Show the user what it will send and who it reaches firs
 
 ### mb automation-off
 
-Switch an automation off. Everybody partway through it stops.
+Switch an automation off. Everybody partway through it stops. Texts they already had queued still go unless call_off_queued.
 
 - `--id <string>` Required. The automation id.
+- `--call-off-queued` Also call off the texts its runs had already queued.
+
+### mb automation-schedule
+
+Set when an automation switches itself on and off, for a sale or offer with a deadline. At its end it stops everybody partway through and calls off their queued texts, so nothing goes after it. With include_existing its start also messages everybody already on the list or tag, which needs confirm after the user says yes.
+
+- `--id <string>` Required. The automation id.
+- `--starts-at <string>` When it switches on: a time with its offset, like 2026-12-01T09:00:00-05:00. none clears it. Left out: kept as it is.
+- `--ends-at <string>` When it switches off: a time with its offset, like 2026-12-01T23:59:00-05:00. none clears it. Left out: kept as it is.
+- `--include-existing` At its start, also start it for everybody already on the list or carrying the tag.
+- `--confirm` The user said yes to messaging everybody already there at its start.
+- `--clear` Clear both times.
 
 ### mb automation-delete
 
@@ -1244,4 +1264,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.65 cd43bc90c7a1f8ba -->
+<!-- mb skill 0.2.66 332c558ed1f503a2 -->

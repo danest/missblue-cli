@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.65**
+Current version: **0.2.66**
 
 ## Install
 
@@ -514,8 +514,16 @@ COMMANDS
                          --id               The automation id. (required)
                          --include-existing Also start it for everybody already on the list or carrying the tag.
                          --confirm          The user said yes to messaging everybody already there.
-  automation-off       Switch an automation off. Everybody partway through it stops.
+  automation-off       Switch an automation off. Everybody partway through it stops. Texts they already had queued still go unless call_off_queued.
                          --id               The automation id. (required)
+                         --call-off-queued  Also call off the texts its runs had already queued.
+  automation-schedule  Set when an automation switches itself on and off, for a sale or offer with a deadline. At its end it stops everybody partway through and calls off their queued texts, so nothing goes after it. With include_existing its start also messages everybody already on the list or tag, which needs confirm after the user says yes.
+                         --id               The automation id. (required)
+                         --starts-at        When it switches on: a time with its offset, like 2026-12-01T09:00:00-05:00. none clears it. Left out: kept as it is.
+                         --ends-at          When it switches off: a time with its offset, like 2026-12-01T23:59:00-05:00. none clears it. Left out: kept as it is.
+                         --include-existing At its start, also start it for everybody already on the list or carrying the tag.
+                         --confirm          The user said yes to messaging everybody already there at its start.
+                         --clear            Clear both times.
   automation-delete    Delete an automation and everything partway through it. Ask the user first.
                          --id               The automation id. (required)
   automation-runs      Who is in an automation and how far they got, or which automations are messaging one person.
