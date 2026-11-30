@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.70**
+Current version: **0.2.71**
 
 ## Install
 
@@ -292,10 +292,10 @@ COMMANDS
   opt-out-remove       Message somebody again after they opted out, because they asked to start again: confirm with the person you work for first. Needs a key made by an owner or admin of the organization.
                          --handle           Phone number or email address. (required)
                          --note             How they asked to start again, for example "texted START on 9/27". (required)
-  block                Block a saved contact across the whole organization: nothing is sent to them from any number, and anything queued is cancelled.
-                         --handle           Phone number or Apple ID email of a saved contact. (required)
-  unblock              Lift a block, so the organization may message this contact again. Confirm with the person you work for first. Needs a key made by an owner or admin of the organization.
-                         --handle           Phone number or Apple ID email of a saved contact. (required)
+  block                Block a phone number or email across the whole organization, saved as a contact or not: nothing is sent to them from any number, and anything queued is cancelled.
+                         --handle           Phone number or Apple ID email. (required)
+  unblock              Lift a block, so the organization may message this person again. Confirm with the person you work for first. Needs a key made by an owner or admin of the organization.
+                         --handle           Phone number or Apple ID email. (required)
   cancel               Cancel a message that has not gone yet: queued, held for review, or waiting for its number to come back.
                          --id               The message id. (required)
   resend               Send a held or failed message again, as it was. Confirm with the person you work for first.

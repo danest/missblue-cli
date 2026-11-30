@@ -308,7 +308,9 @@ prints the script tag to paste before `</body>`. Nothing is sent.
 - When somebody asks you to stop, in any words ("stop texting me", "not interested, take
   me off", "wrong person, leave me alone"), run `mb opt-out --handle <them> --note "<what
   they said>"` straight away, before anything else, and do not message them again. It is
-  safe to run when Miss Blue already caught it.
+  safe to run when Miss Blue already caught it: it answers `already: true` and changes
+  nothing. `mb block --handle <them>` blocks somebody across the organization, whether or
+  not they are a saved contact.
 - Before any announcement, run `mb announce` and show the user the text and the preview:
   how many people it reaches, how many are first contacts, and who is left out. Send with
   `mb announce-send --confirm` only after they explicitly say yes to that number. The same
@@ -689,15 +691,15 @@ Message somebody again after they opted out, because they asked to start again: 
 
 ### mb block
 
-Block a saved contact across the whole organization: nothing is sent to them from any number, and anything queued is cancelled.
+Block a phone number or email across the whole organization, saved as a contact or not: nothing is sent to them from any number, and anything queued is cancelled.
 
-- `--handle <string>` Required. Phone number or Apple ID email of a saved contact.
+- `--handle <string>` Required. Phone number or Apple ID email.
 
 ### mb unblock
 
-Lift a block, so the organization may message this contact again. Confirm with the person you work for first. Needs a key made by an owner or admin of the organization.
+Lift a block, so the organization may message this person again. Confirm with the person you work for first. Needs a key made by an owner or admin of the organization.
 
-- `--handle <string>` Required. Phone number or Apple ID email of a saved contact.
+- `--handle <string>` Required. Phone number or Apple ID email.
 
 ### mb cancel
 
@@ -1329,4 +1331,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.70 2bf1a73715a12a99 -->
+<!-- mb skill 0.2.71 5ae886d214fbb698 -->
