@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.71**
+Current version: **0.2.72**
 
 ## Install
 
@@ -407,7 +407,7 @@ COMMANDS
                          --to               Phone numbers or emails, separated by commas.
                          --list             List ids or names, separated by commas. Everybody on them now.
                          --tag              Tags, separated by commas. Everybody carrying them now.
-                         --from             Number id to send from. Defaults to your only number.
+                         --from             Number id to send from; `auto` for every number of the project, each person from the one the project's routing gives them (as an automation on Auto); or several ids separated by commas, Auto among only those. Defaults to your only number.
                          --title            An internal name. Nobody receiving it sees this.
                          --at               When to start, with a UTC offset: 2026-10-02T09:00:00-05:00. Otherwise when sent.
                          --time-zone        The zone --at was chosen in, like America/Chicago. Shown in the console.

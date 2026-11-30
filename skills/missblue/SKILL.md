@@ -90,6 +90,7 @@ An announcement is one message to many people. Draft it, which sends nothing and
 preview, then send it only after the user says yes to that preview:
 
     mb announce --text "We open at nine from Monday" --list "Spring customers" --tag vip
+    mb announce --text "…" --list "Spring customers" --from auto   # every number, each person from theirs
     mb announce-send --id <announcement id> --confirm
 
 Schedule one message for later, at the recipient's local time with their UTC offset:
@@ -980,7 +981,7 @@ Draft an announcement (one message to many people) and preview it. Sends nothing
 - `--to <string>` Phone numbers or emails, separated by commas.
 - `--list <string>` List ids or names, separated by commas. Everybody on them now.
 - `--tag <string>` Tags, separated by commas. Everybody carrying them now.
-- `--from <string>` Number id to send from. Defaults to your only number.
+- `--from <string>` Number id to send from; `auto` for every number of the project, each person from the one the project's routing gives them (as an automation on Auto); or several ids separated by commas, Auto among only those. Defaults to your only number.
 - `--title <string>` An internal name. Nobody receiving it sees this.
 - `--at <string>` When to start, with a UTC offset: 2026-10-02T09:00:00-05:00. Otherwise when sent.
 - `--time-zone <string>` The zone --at was chosen in, like America/Chicago. Shown in the console.
@@ -1331,4 +1332,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.71 5ae886d214fbb698 -->
+<!-- mb skill 0.2.72 760f028308cc1f44 -->
