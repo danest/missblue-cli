@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.74**
+Current version: **0.2.75**
 
 ## Install
 
@@ -266,7 +266,7 @@ COMMANDS
                          --remove           Take it back.
   unsend               Unsend a message, inside Apple's two-minute window.
                          --id               The message id. (required)
-  edit                 Change what a sent message says, inside Apple's fifteen-minute window.
+  edit                 Change what a sent message says, inside Apple's fifteen-minute window; or, for one still waiting in the queue (held for a limit or the T-Mobile cap, say), the words it goes with.
                          --id               The message id. (required)
                          --text             The replacement text. An empty edit is not an unsend, and is refused. (required)
   label                Name a number, so threads say which line they arrived on.

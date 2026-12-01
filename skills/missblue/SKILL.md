@@ -631,7 +631,7 @@ Unsend a message, inside Apple's two-minute window.
 
 ### mb edit
 
-Change what a sent message says, inside Apple's fifteen-minute window.
+Change what a sent message says, inside Apple's fifteen-minute window; or, for one still waiting in the queue (held for a limit or the T-Mobile cap, say), the words it goes with.
 
 - `--id <string>` Required. The message id.
 - `--text <string>` Required. The replacement text. An empty edit is not an unsend, and is refused.
@@ -1348,4 +1348,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.74 5d88c8869e449f6c -->
+<!-- mb skill 0.2.75 a11409d47a14cda9 -->
