@@ -488,6 +488,14 @@ Import contacts from a CSV: a phone (or handle) column and a name (or first_name
 - `--file <string>` Required. The CSV, with a header row.
 - `--check-numbers` Check every number first (as number-check) and skip what cannot be texted.
 
+### mb contact-fields
+
+Set custom fields on many of the project's contacts at once, kept with the fields they have; never sent to Apple Contacts. --to with --field puts the same fields on each; --file reads a CSV with a phone (or handle) column and a column for each field. People with no contact are counted as missing; save them first with contact-import. Then announce --field reaches them by value.
+
+- `--to <string>` Phone numbers or email addresses, comma-separated, with --field.
+- `--field <string>` A custom field, as name=value, for everybody in --to. Repeat it for more; name= with nothing after it removes one.
+- `--file <string>` Or a CSV with a header row: a phone (or handle) column, and each other column a field. An empty cell leaves that field as it is.
+
 ### mb people
 
 A project's people, to analyse and make lists from: who was texted and who never was, by which automations, announcements and scheduled messages, who wrote back, their line type and carrier, tags. A page (up to 1,000) or --all; --out writes a CSV. Filters combine.
@@ -1010,6 +1018,7 @@ Draft an announcement (one message to many people) and preview it. Sends nothing
 - `--to <string>` Phone numbers or emails, separated by commas.
 - `--list <string>` List ids or names, separated by commas. Everybody on them now.
 - `--tag <string>` Tags, separated by commas. Everybody carrying them now.
+- `--field <string>` Everybody whose contact has this custom field value now, exactly (case counts), as name=value. Repeat it for more, and all must match: --field inferred_sex=male --field lead_medication=glp. Added to --to, --list and --tag, not narrowing them.
 - `--from <string>` Number id to send from; `auto` for every number of the project, each person from the one the project's routing gives them (as an automation on Auto); or several ids separated by commas, Auto among only those. Defaults to your only number.
 - `--title <string>` An internal name. Nobody receiving it sees this.
 - `--at <string>` When to start, with a UTC offset: 2026-10-02T09:00:00-05:00. Otherwise when sent.
@@ -1361,4 +1370,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.76 10b783f1337d322c -->
+<!-- mb skill 0.2.77 d4d09170be3a0ae7 -->
