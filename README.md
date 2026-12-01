@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.75**
+Current version: **0.2.76**
 
 ## Install
 
@@ -133,7 +133,19 @@ COMMANDS
   threads              Conversations, most recent first.
   thread               Every message in one conversation.
                          --chat-id          From `threads`. (required)
-  messages             Recent messages across this project's numbers.
+  messages             Messages across this project's numbers, newest first, with how many match (`total`): narrow by what sent them (an automation, its step and version, an announcement) and by the words they say. A search is counted to 50,000; `total_capped` says there are more.
+                         --search           Words the message says, case aside: 3 to 200 characters.
+                         --automation       Only what this automation sent (its id).
+                         --step             With --automation: one step, by its number in the flow, from 1.
+                         --variant          With --automation or --announcement: one version, A to J.
+                         --announcement     Only what this announcement sent (its id).
+                         --source           What wrote it: automation, announcement, scheduled, api, console, mac, contact_card or reply_rule.
+                         --direction        inbound or outbound.
+                         --status           pending, sent, delivered, read, failed or received.
+                         --since            From this time (RFC 3339), inclusive.
+                         --until            To this time (RFC 3339), inclusive.
+                         --limit            1 to 200, default 50.
+                         --offset           How many to skip, for the next page.
   feed                 New messages on this project's numbers as they arrive, oldest first, each once: pass the last call's next_cursor as --after, and --wait to hold the call open until something comes. For an integration that reads replies; what happens to a message later (delivered, read) is in its webhooks.
                          --after            Where to start: the last call's next_cursor, or a time (2026-12-01T09:00:00Z). Absent: from now.
                          --wait             Seconds to wait for something new, 0 to 25.

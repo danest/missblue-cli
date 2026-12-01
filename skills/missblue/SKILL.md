@@ -409,7 +409,20 @@ Every message in one conversation.
 
 ### mb messages
 
-Recent messages across this project's numbers.
+Messages across this project's numbers, newest first, with how many match (`total`): narrow by what sent them (an automation, its step and version, an announcement) and by the words they say. A search is counted to 50,000; `total_capped` says there are more.
+
+- `--search <string>` Words the message says, case aside: 3 to 200 characters.
+- `--automation <string>` Only what this automation sent (its id).
+- `--step <number>` With --automation: one step, by its number in the flow, from 1.
+- `--variant <string>` With --automation or --announcement: one version, A to J.
+- `--announcement <string>` Only what this announcement sent (its id).
+- `--source <string>` What wrote it: automation, announcement, scheduled, api, console, mac, contact_card or reply_rule.
+- `--direction <string>` inbound or outbound.
+- `--status <string>` pending, sent, delivered, read, failed or received.
+- `--since <string>` From this time (RFC 3339), inclusive.
+- `--until <string>` To this time (RFC 3339), inclusive.
+- `--limit <number>` 1 to 200, default 50.
+- `--offset <number>` How many to skip, for the next page.
 
 ### mb feed
 
@@ -1348,4 +1361,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.75 a11409d47a14cda9 -->
+<!-- mb skill 0.2.76 10b783f1337d322c -->
