@@ -16,6 +16,9 @@ and `status`; `mb help` lists required fields. Connecting a number
 replaces its inbound callbacks. Select the intended organization and project.
 iMessage gets new conversations first; Twilio handles new overflow conversations.
 Replies, scheduled messages and follow-ups keep their original sender.
+`mb carrier-limits` says what T-Mobile's daily cap and the organization's T-Mobile
+allowance are holding on the Twilio lines, until when, and each line's queue; a held
+text's `waiting.held_for` says `tmobile_cap` or `tmobile_allowance`.
 
 Miss Blue sends real iMessages, with SMS as a fallback, from the user's own business
 numbers. `mb` is its command line. Every command prints JSON.
@@ -852,6 +855,10 @@ How this project's links are tagged with where they came from (UTM), so its site
 
 Each of this project's numbers: sent and received today, how many new people it has messaged of its daily limit, how many first messages are waiting, and when it can message the next new person (next_new_contact_at).
 
+### mb carrier-limits
+
+What T-Mobile's daily cap and the organization's own T-Mobile allowance are doing to this project's Twilio lines: texts to T-Mobile today (our count, a guide), whether the cap was reached and until when, the automated allowance used, how many texts are held and until when, and each line's queue with the soonest it could clear.
+
 ### mb traffic
 
 Messages in and out over time, per day.
@@ -1332,4 +1339,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.72 760f028308cc1f44 -->
+<!-- mb skill 0.2.73 e4db2b9ed4cb5a90 -->

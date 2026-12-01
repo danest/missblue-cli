@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.72**
+Current version: **0.2.73**
 
 ## Install
 
@@ -358,6 +358,7 @@ COMMANDS
                          --click-id         on or off: add mb_mid=<message id> to each link, to join a visit to the exact message. Off by default.
                          --params           More parameters, name=value comma-separated, replacing the ones set before: ref=missblue. `none` clears them.
   sending-stats        Each of this project's numbers: sent and received today, how many new people it has messaged of its daily limit, how many first messages are waiting, and when it can message the next new person (next_new_contact_at).
+  carrier-limits       What T-Mobile's daily cap and the organization's own T-Mobile allowance are doing to this project's Twilio lines: texts to T-Mobile today (our count, a guide), whether the cap was reached and until when, the automated allowance used, how many texts are held and until when, and each line's queue with the soonest it could clear.
   traffic              Messages in and out over time, per day.
                          --days             How far back to count. 1 to 90, 30 by default.
   report               The project's outreach report: reach, replies and response times.
