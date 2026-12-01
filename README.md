@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.73**
+Current version: **0.2.74**
 
 ## Install
 
@@ -134,6 +134,11 @@ COMMANDS
   thread               Every message in one conversation.
                          --chat-id          From `threads`. (required)
   messages             Recent messages across this project's numbers.
+  feed                 New messages on this project's numbers as they arrive, oldest first, each once: pass the last call's next_cursor as --after, and --wait to hold the call open until something comes. For an integration that reads replies; what happens to a message later (delivered, read) is in its webhooks.
+                         --after            Where to start: the last call's next_cursor, or a time (2026-12-01T09:00:00Z). Absent: from now.
+                         --wait             Seconds to wait for something new, 0 to 25.
+                         --direction        `inbound` or `outbound`.
+                         --limit            1 to 200, 100 by default.
   message              One message, including when it was sent, delivered and read, and the Mac build that handled it.
                          --id               The message id. (required)
                          --wait             Wait until it is `sent`, `delivered` or `read`. Exits with an error if that has not happened in time.

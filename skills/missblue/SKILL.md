@@ -411,6 +411,15 @@ Every message in one conversation.
 
 Recent messages across this project's numbers.
 
+### mb feed
+
+New messages on this project's numbers as they arrive, oldest first, each once: pass the last call's next_cursor as --after, and --wait to hold the call open until something comes. For an integration that reads replies; what happens to a message later (delivered, read) is in its webhooks.
+
+- `--after <string>` Where to start: the last call's next_cursor, or a time (2026-12-01T09:00:00Z). Absent: from now.
+- `--wait <number>` Seconds to wait for something new, 0 to 25.
+- `--direction <string>` `inbound` or `outbound`.
+- `--limit <number>` 1 to 200, 100 by default.
+
 ### mb message
 
 One message, including when it was sent, delivered and read, and the Mac build that handled it.
@@ -1339,4 +1348,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.73 e4db2b9ed4cb5a90 -->
+<!-- mb skill 0.2.74 5d88c8869e449f6c -->
