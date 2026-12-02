@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.77**
+Current version: **0.2.78**
 
 ## Install
 
@@ -513,6 +513,7 @@ COMMANDS
                          --allow-repeat     Let the same person go through it more than once.
                          --skip-recent-days A list or tag automation leaves out anybody who wrote to this project in the last this many days (1 to 365), since they are already talking to you. `off` turns it off. 7 on a new list or tag automation unless given, except with --file, which is saved as written.
                          --skip-texted-hours A list or tag automation leaves out anybody this project texted in the last this many hours (1 to 720), or has a text on its way to, so a second campaign does not text them again the same day. `off` turns it off. Off unless given.
+                         --first-per-day    At most this many people a day (1 to 100000) get its first message; the rest wait for the next day, in the order they joined. Follow-ups to people already in it are never held. A day in its sending hours' time zone, or Pacific without. `off` turns it off. Off unless given.
                          --exit-tags        Tags that keep people out, separated by commas, like paid,booked. It does not start for anybody with one, and anybody in it leaves when one is added, with what it had waiting called off. `none` clears them.
                          --on-finish-tag    Tag people when their run of this automation ends, like bf_eligible, so an automation started by that tag picks them up. Only runs that end from now on are tagged. `none` turns it off.
                          --on-finish-if     Whose ends get --on-finish-tag: never_replied (nothing came in from them during the run, or in the day after it ended, so they are tagged a day after they finish; the default), replied, or any.
@@ -545,6 +546,7 @@ COMMANDS
                          --allow-repeat     Let the same person go through it more than once.
                          --skip-recent-days A list or tag automation leaves out anybody who wrote to this project in the last this many days (1 to 365), since they are already talking to you. `off` turns it off. 7 on a new list or tag automation unless given, except with --file, which is saved as written.
                          --skip-texted-hours A list or tag automation leaves out anybody this project texted in the last this many hours (1 to 720), or has a text on its way to, so a second campaign does not text them again the same day. `off` turns it off. Off unless given.
+                         --first-per-day    At most this many people a day (1 to 100000) get its first message; the rest wait for the next day, in the order they joined. Follow-ups to people already in it are never held. A day in its sending hours' time zone, or Pacific without. `off` turns it off. Off unless given.
                          --exit-tags        Tags that keep people out, separated by commas, like paid,booked. It does not start for anybody with one, and anybody in it leaves when one is added, with what it had waiting called off. `none` clears them.
                          --on-finish-tag    Tag people when their run of this automation ends, like bf_eligible, so an automation started by that tag picks them up. Only runs that end from now on are tagged. `none` turns it off.
                          --reply-rules      What it answers at once when somebody it texted writes back: a JSON array of rules, @file.json, or none. Each rule is {"name": "yes", "when": "yes" | "no" | "any_of", "words": [...] (any_of), "after_step": 1 (optional), "reply": "text"}. A stop never matches; each rule answers a person once.
