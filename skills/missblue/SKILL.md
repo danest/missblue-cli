@@ -920,7 +920,7 @@ How this project's links are tagged with where they came from (UTM), so its site
 
 ### mb sending-stats
 
-Each of this project's numbers: sent and received today, how many new people it has messaged of its daily limit, how many first messages are waiting, and when it can message the next new person (next_new_contact_at).
+Each of this project's numbers: sent and received today, how many new people it has messaged of its daily limit, how many first messages are waiting, and when it can message the next new person (next_new_contact_at). An iMessage number's queue too: how many wait, how many are held and till when, when the last goes (clears_at), and whether its Mac can send now.
 
 ### mb carrier-limits
 
@@ -1409,4 +1409,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.83 df82ce6b5dd5bf9a -->
+<!-- mb skill 0.2.84 f9cd12ba780f7516 -->
