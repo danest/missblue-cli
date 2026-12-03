@@ -126,8 +126,17 @@ buyer out of the project's automations and `--tag` tags them:
     mb conversions --source none                 # purchases no text was credited with
 
 Who is waiting on a reply (`mb threads --unreplied`) leaves out conversations whose last message
-needs no answer (a reaction, "ok", "thanks", "I'm driving") and ones somebody resolved. To have
-the project's webhooks told (`conversation.waiting`) when somebody has waited 15 minutes:
+needs no answer (a reaction, "ok", "thanks", "I'm driving") and ones somebody resolved. For a
+reply desk, waiting at least 4 minutes, with what they said, who wrote our last message, any
+reply already scheduled to them, and their time zone:
+
+    mb threads --unreplied --since 2026-12-03T12:00:00Z --before 2026-12-03T17:56:00Z \
+      --include pending,contact,last_outbound,scheduled,place --limit 500
+
+One person's messages: `mb messages --contact +15555550100`. A photo with no words has text ""
+and its files in `attachments`; download one with `GET /v1/messages/{id}/attachments/{attachment_id}`.
+
+To have the project's webhooks told (`conversation.waiting`) when somebody has waited 15 minutes:
 
     mb setting --name waiting-alert --value 15
 
@@ -399,7 +408,14 @@ Send an iMessage.
 
 ### mb threads
 
-Conversations, most recent first.
+Conversations, most recent first. With --unreplied, who is waiting on a reply: their latest message came in and needs an answer (not a tapback, an auto-reply or a bare "ok" to a statement, nor somebody blocked, opted out or resolved).
+
+- `--unreplied` Only conversations waiting on a reply.
+- `--since <string>` Only conversations active at or after this time (RFC 3339).
+- `--before <string>` With --unreplied: only those whose latest message is at or before this time (RFC 3339), so waiting at least that long; or the last page's next_before, to read on.
+- `--include <string>` Comma-separated: pending (what they said since our last message, and ours, with what wrote it), contact (saved contact, opt-out standing), last_outbound (our latest text to them on any number), scheduled (a reply already scheduled to them), place (their state and time zones).
+- `--search <string>` A number, part of one, a saved name, or words from the conversation.
+- `--limit <number>` 1 to 500 a page.
 
 ### mb thread
 
@@ -417,6 +433,7 @@ Messages across this project's numbers, newest first, with how many match (`tota
 - `--variant <string>` With --automation or --announcement: one version, A to J.
 - `--announcement <string>` Only what this announcement sent (its id).
 - `--source <string>` What wrote it: automation, announcement, scheduled, api, console, mac, contact_card or reply_rule.
+- `--contact <string>` Only messages with this person: their number or address, as sender or recipient.
 - `--direction <string>` inbound or outbound.
 - `--status <string>` pending, sent, delivered, read, failed or received.
 - `--since <string>` From this time (RFC 3339), inclusive.
@@ -1372,4 +1389,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.81 49b8c4e20d0abce1 -->
+<!-- mb skill 0.2.82 efeef18e9c55ad55 -->
