@@ -1372,4 +1372,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.80 49b8c4e20d0abce1 -->
+<!-- mb skill 0.2.81 49b8c4e20d0abce1 -->
