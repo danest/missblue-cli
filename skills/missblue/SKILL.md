@@ -136,6 +136,13 @@ reply already scheduled to them, and their time zone:
 One person's messages: `mb messages --contact +15555550100`. A photo with no words has text ""
 and its files in `attachments`; download one with `GET /v1/messages/{id}/attachments/{attachment_id}`.
 
+Before a launch, read every version on your own phone, filled in for a saved contact:
+
+    mb test-send --to +15555550199 --as +15555550100 --announcement <id>
+    mb test-send --to +15555550199 --as +15555550100 --automation <id> --step 1 --label
+
+If it is cut off, don't run it again at once: versions still on their way answer duplicate_send.
+
 To have the project's webhooks told (`conversation.waiting`) when somebody has waited 15 minutes:
 
     mb setting --name waiting-alert --value 15
@@ -865,6 +872,19 @@ Show how a message with {{ variables }} reads for one contact, or for somebody w
 - `--text <string>` Required. The message.
 - `--handle <string>` A saved contact to fill it in for.
 
+### mb test-send
+
+Send every version of an announcement or an automation's step, or a text, to one test phone, filled in for a saved contact: what each person will get, read on your own phone before a launch. Each goes as one of your own sends (opt-outs, blocks and the number's pace apply); a second copy of one still on its way waits for the first to land.
+
+- `--to <string>` Required. The test phone every version goes to.
+- `--as <string>` The saved contact whose details fill in {{ variables }}; the test phone itself when left out.
+- `--announcement <string>` An announcement's id: its versions, or its one text.
+- `--automation <string>` An automation's id: a step's versions, or its one text.
+- `--step <number>` With --automation: the step, by its number in the flow from 1; the first that sends a message when left out.
+- `--text <string>` Or one text to send as written, variables filled in.
+- `--number <string>` The number to send from; the announcement's or automation's own when left out.
+- `--label` Begin each with its letter ("A: ") so ten in a row are told apart.
+
 ### mb template-variables
 
 The {{ variables }} a message can use in this project, custom fields included.
@@ -1389,4 +1409,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.82 efeef18e9c55ad55 -->
+<!-- mb skill 0.2.83 df82ce6b5dd5bf9a -->

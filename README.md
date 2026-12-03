@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.82**
+Current version: **0.2.83**
 
 ## Install
 
@@ -370,6 +370,15 @@ COMMANDS
   template-preview     Show how a message with {{ variables }} reads for one contact, or for somebody with no details.
                          --text             The message. (required)
                          --handle           A saved contact to fill it in for.
+  test-send            Send every version of an announcement or an automation's step, or a text, to one test phone, filled in for a saved contact: what each person will get, read on your own phone before a launch. Each goes as one of your own sends (opt-outs, blocks and the number's pace apply); a second copy of one still on its way waits for the first to land.
+                         --to               The test phone every version goes to. (required)
+                         --as               The saved contact whose details fill in {{ variables }}; the test phone itself when left out.
+                         --announcement     An announcement's id: its versions, or its one text.
+                         --automation       An automation's id: a step's versions, or its one text.
+                         --step             With --automation: the step, by its number in the flow from 1; the first that sends a message when left out.
+                         --text             Or one text to send as written, variables filled in.
+                         --number           The number to send from; the announcement's or automation's own when left out.
+                         --label            Begin each with its letter ("A: ") so ten in a row are told apart.
   template-variables   The {{ variables }} a message can use in this project, custom fields included.
   project              This project: its numbers, its settings, and your role in it.
   project-rename       Rename this project. Needs a key made by an owner or admin.
