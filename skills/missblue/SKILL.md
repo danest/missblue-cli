@@ -208,8 +208,12 @@ the hours waits until they next open, and first contacts are still paced inside 
 
 Finding what people said by meaning, not exact words: `mb meaning-search --q "not losing weight"
 --per-person` lists who texted something that means it, closest first. Add `--check` to have an AI
-model read every result and keep only those that truly say it, each with why (a few seconds; use it
-before building a list or tag from the results). It runs on the organization's own OpenAI or
+model keep only those that truly say it, each with why and whether they are still waiting on a
+reply (seconds; use it before building a list or tag). A check also searches other ways of saying
+it (the model writes up to four; add your own with `--also "I want my money back|refund me"`, or
+`--no-expand` for only yours) and reads on while results keep matching, up to 1,000; it says how
+many it read and why it stopped. `--tag refund-asked --dry-run` says how many people it would tag;
+without `--dry-run` it tags them (starting any automation that listens for the tag). It runs on the organization's own OpenAI or
 OpenRouter key, billed by that provider; `mb ai` shows the settings and `mb ai-models --kind check`
 the models. Without a key or with search by meaning off, it says so: an admin sets them up.
 
@@ -466,12 +470,16 @@ New messages on this project's numbers as they arrive, oldest first, each once: 
 
 ### mb meaning-search
 
-What people texted in, found by what it means rather than its exact words ("not losing weight" finds "the scale hasn't moved"), closest first, on your organization's own OpenAI or OpenRouter key. With --check, an AI model then reads every result and keeps only those that truly say it, each with why: a few seconds, and accurate, for building a list or tag. --per-person keeps each person's closest text.
+What people texted in, found by what it means rather than its exact words ("not losing weight" finds "the scale hasn't moved"), closest first, on your organization's own OpenAI or OpenRouter key. With --check, an AI model also searches other ways of saying it, then reads the results, as far as they keep matching (up to 1,000), and keeps only those that truly say it, each with why and whether they are still waiting on a reply: seconds, and accurate, for building a list or tag. --tag then tags who it kept (--dry-run says how many first). --per-person keeps each person's closest text.
 
 - `--q <string>` Required. What to look for, in plain words: "asked about the price", "wants to cancel".
-- `--check` Have an AI model read each result and keep only true matches (not the opposite, not only the same subject), each with why. Waits for it: a few seconds.
+- `--check` Have an AI model read the results and keep only true matches (not the opposite, not only the same subject), each with why. It reads on while they keep matching, up to 1,000. Waits for it: seconds, a minute or two for a thousand.
+- `--also <string>` With --check: other ways people say it, searched too, separated by | ("I want my money back|refund me"). At most 5.
+- `--no-expand` With --check: search only your words (and --also), not the other phrasings the model writes.
+- `--tag <string>` With --check: tag everybody it kept (starts the automations that listen for the tag).
+- `--dry-run` With --tag: say how many people would be tagged, and tag nobody.
 - `--per-person` Each person once, by their closest text.
-- `--limit <number>` 1 to 200: 50 by default, 100 with --check.
+- `--limit <number>` 1 to 200: 50 by default. With --check, the most matches to keep: 1 to 1,000, 200 by default.
 - `--min-score <string>` Leave out texts less close than this, 0 to 1. Around 0.5 and up is usually about the same thing.
 - `--since <string>` Only texts sent in at or after this time (2026-11-01T00:00:00Z).
 - `--until <string>` Only texts sent in at or before this time.
@@ -1439,4 +1447,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.85 45f5428a0d7c7c59 -->
+<!-- mb skill 0.2.86 e88eb8ee96c28184 -->
