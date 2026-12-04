@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.84**
+Current version: **0.2.85**
 
 ## Install
 
@@ -158,6 +158,18 @@ COMMANDS
                          --wait             Seconds to wait for something new, 0 to 25.
                          --direction        `inbound` or `outbound`.
                          --limit            1 to 200, 100 by default.
+  meaning-search       What people texted in, found by what it means rather than its exact words ("not losing weight" finds "the scale hasn't moved"), closest first, on your organization's own OpenAI or OpenRouter key. With --check, an AI model then reads every result and keeps only those that truly say it, each with why: a few seconds, and accurate, for building a list or tag. --per-person keeps each person's closest text.
+                         --q                What to look for, in plain words: "asked about the price", "wants to cancel". (required)
+                         --check            Have an AI model read each result and keep only true matches (not the opposite, not only the same subject), each with why. Waits for it: a few seconds.
+                         --per-person       Each person once, by their closest text.
+                         --limit            1 to 200: 50 by default, 100 with --check.
+                         --min-score        Leave out texts less close than this, 0 to 1. Around 0.5 and up is usually about the same thing.
+                         --since            Only texts sent in at or after this time (2026-11-01T00:00:00Z).
+                         --until            Only texts sent in at or before this time.
+                         --number           Only texts to this number (its id).
+  ai                   Your organization's AI settings: whose key (OpenAI or OpenRouter, its last four characters), the search and check models, whether search by meaning is on, and how many texts it has read. Every AI feature runs on your own key and is billed by your provider; Miss Blue adds nothing.
+  ai-models            The AI models your provider offers now, the recommended one first and then newest first, with prices: --kind embedding (what search reads texts with, the default) or check (what checks results).
+                         --kind             `embedding` (default) or `check`.
   message              One message, including when it was sent, delivered and read, and the Mac build that handled it.
                          --id               The message id. (required)
                          --wait             Wait until it is `sent`, `delivered` or `read`. Exits with an error if that has not happened in time.
@@ -445,7 +457,7 @@ COMMANDS
                          --to               Phone numbers or emails, separated by commas.
                          --list             List ids or names, separated by commas. Everybody on them now.
                          --tag              Tags, separated by commas. Everybody carrying them now.
-                         --field            Everybody whose contact has this custom field value now, exactly (case counts), as name=value. Repeat it for more, and all must match: --field inferred_sex=male --field lead_medication=glp. Added to --to, --list and --tag, not narrowing them.
+                         --field            Everybody whose contact has this custom field value now, exactly (case counts), as name=value. Repeat it for more, and all must match: --field plan=gold --field lead_source=fair. Added to --to, --list and --tag, not narrowing them.
                          --from             Number id to send from; `auto` for every number of the project, each person from the one the project's routing gives them (as an automation on Auto); or several ids separated by commas, Auto among only those. Defaults to your only number.
                          --title            An internal name. Nobody receiving it sees this.
                          --at               When to start, with a UTC offset: 2026-10-02T09:00:00-05:00. Otherwise when sent.
@@ -531,7 +543,7 @@ COMMANDS
                          --skip-texted-hours A list or tag automation leaves out anybody this project texted in the last this many hours (1 to 720), or has a text on its way to, so a second campaign does not text them again the same day. `off` turns it off. Off unless given.
                          --first-per-day    At most this many people a day (1 to 100000) get its first message; the rest wait for the next day, in the order they joined. Follow-ups to people already in it are never held. A day in its sending hours' time zone, or Pacific without. `off` turns it off. Off unless given.
                          --exit-tags        Tags that keep people out, separated by commas, like paid,booked. It does not start for anybody with one, and anybody in it leaves when one is added, with what it had waiting called off. `none` clears them.
-                         --on-finish-tag    Tag people when their run of this automation ends, like bf_eligible, so an automation started by that tag picks them up. Only runs that end from now on are tagged. `none` turns it off.
+                         --on-finish-tag    Tag people when their run of this automation ends, like finished, so an automation started by that tag picks them up. Only runs that end from now on are tagged. `none` turns it off.
                          --on-finish-if     Whose ends get --on-finish-tag: never_replied (nothing came in from them during the run, or in the day after it ended, so they are tagged a day after they finish; the default), replied, or any.
                          --hours            Only send between these times, like 08:00-18:00 or 9am-5pm. A message due outside them waits until they open; what starts it still starts it at any time.
                          --time-zone        The zone --hours are in, like America/Chicago. Eastern (America/New_York) unless given.
@@ -564,7 +576,7 @@ COMMANDS
                          --skip-texted-hours A list or tag automation leaves out anybody this project texted in the last this many hours (1 to 720), or has a text on its way to, so a second campaign does not text them again the same day. `off` turns it off. Off unless given.
                          --first-per-day    At most this many people a day (1 to 100000) get its first message; the rest wait for the next day, in the order they joined. Follow-ups to people already in it are never held. A day in its sending hours' time zone, or Pacific without. `off` turns it off. Off unless given.
                          --exit-tags        Tags that keep people out, separated by commas, like paid,booked. It does not start for anybody with one, and anybody in it leaves when one is added, with what it had waiting called off. `none` clears them.
-                         --on-finish-tag    Tag people when their run of this automation ends, like bf_eligible, so an automation started by that tag picks them up. Only runs that end from now on are tagged. `none` turns it off.
+                         --on-finish-tag    Tag people when their run of this automation ends, like finished, so an automation started by that tag picks them up. Only runs that end from now on are tagged. `none` turns it off.
                          --reply-rules      What it answers at once when somebody it texted writes back: a JSON array of rules, @file.json, or none. Each rule is {"name": "yes", "when": "yes" | "no" | "any_of", "words": [...] (any_of), "after_step": 1 (optional), "reply": "text"}. A stop never matches; each rule answers a person once.
                          --on-finish-if     Whose ends get --on-finish-tag: never_replied (nothing came in from them during the run, or in the day after it ended, so they are tagged a day after they finish; the default), replied, or any.
                          --hours            Only send between these times, like 08:00-18:00 or 9am-5pm. Keeps its zone and days unless you change them.

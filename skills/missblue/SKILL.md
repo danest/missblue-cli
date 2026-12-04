@@ -206,6 +206,13 @@ unless you pass `--days`. What starts it still starts it at any time; a message 
 the hours waits until they next open, and first contacts are still paced inside them.
 `mb automation-update --id <id> --any-time` clears the hours.
 
+Finding what people said by meaning, not exact words: `mb meaning-search --q "not losing weight"
+--per-person` lists who texted something that means it, closest first. Add `--check` to have an AI
+model read every result and keep only those that truly say it, each with why (a few seconds; use it
+before building a list or tag from the results). It runs on the organization's own OpenAI or
+OpenRouter key, billed by that provider; `mb ai` shows the settings and `mb ai-models --kind check`
+the models. Without a key or with search by meaning off, it says so: an admin sets them up.
+
 Checking a list before texting it: `mb number-check --file leads.csv --out checked.csv` says
 which numbers are real, mobile or landline, and their carrier (a lookup for each never looked
 up, about $0.0015, kept 90 days; `--no-lookup` for free answers only). Landlines and numbers not
@@ -456,6 +463,29 @@ New messages on this project's numbers as they arrive, oldest first, each once: 
 - `--wait <number>` Seconds to wait for something new, 0 to 25.
 - `--direction <string>` `inbound` or `outbound`.
 - `--limit <number>` 1 to 200, 100 by default.
+
+### mb meaning-search
+
+What people texted in, found by what it means rather than its exact words ("not losing weight" finds "the scale hasn't moved"), closest first, on your organization's own OpenAI or OpenRouter key. With --check, an AI model then reads every result and keeps only those that truly say it, each with why: a few seconds, and accurate, for building a list or tag. --per-person keeps each person's closest text.
+
+- `--q <string>` Required. What to look for, in plain words: "asked about the price", "wants to cancel".
+- `--check` Have an AI model read each result and keep only true matches (not the opposite, not only the same subject), each with why. Waits for it: a few seconds.
+- `--per-person` Each person once, by their closest text.
+- `--limit <number>` 1 to 200: 50 by default, 100 with --check.
+- `--min-score <string>` Leave out texts less close than this, 0 to 1. Around 0.5 and up is usually about the same thing.
+- `--since <string>` Only texts sent in at or after this time (2026-11-01T00:00:00Z).
+- `--until <string>` Only texts sent in at or before this time.
+- `--number <string>` Only texts to this number (its id).
+
+### mb ai
+
+Your organization's AI settings: whose key (OpenAI or OpenRouter, its last four characters), the search and check models, whether search by meaning is on, and how many texts it has read. Every AI feature runs on your own key and is billed by your provider; Miss Blue adds nothing.
+
+### mb ai-models
+
+The AI models your provider offers now, the recommended one first and then newest first, with prices: --kind embedding (what search reads texts with, the default) or check (what checks results).
+
+- `--kind <string>` `embedding` (default) or `check`.
 
 ### mb message
 
@@ -1055,7 +1085,7 @@ Draft an announcement (one message to many people) and preview it. Sends nothing
 - `--to <string>` Phone numbers or emails, separated by commas.
 - `--list <string>` List ids or names, separated by commas. Everybody on them now.
 - `--tag <string>` Tags, separated by commas. Everybody carrying them now.
-- `--field <string>` Everybody whose contact has this custom field value now, exactly (case counts), as name=value. Repeat it for more, and all must match: --field inferred_sex=male --field lead_medication=glp. Added to --to, --list and --tag, not narrowing them.
+- `--field <string>` Everybody whose contact has this custom field value now, exactly (case counts), as name=value. Repeat it for more, and all must match: --field plan=gold --field lead_source=fair. Added to --to, --list and --tag, not narrowing them.
 - `--from <string>` Number id to send from; `auto` for every number of the project, each person from the one the project's routing gives them (as an automation on Auto); or several ids separated by commas, Auto among only those. Defaults to your only number.
 - `--title <string>` An internal name. Nobody receiving it sees this.
 - `--at <string>` When to start, with a UTC offset: 2026-10-02T09:00:00-05:00. Otherwise when sent.
@@ -1191,7 +1221,7 @@ Create an automation, switched off. A keyword reply, or a message when somebody 
 - `--skip-texted-hours <string>` A list or tag automation leaves out anybody this project texted in the last this many hours (1 to 720), or has a text on its way to, so a second campaign does not text them again the same day. `off` turns it off. Off unless given.
 - `--first-per-day <string>` At most this many people a day (1 to 100000) get its first message; the rest wait for the next day, in the order they joined. Follow-ups to people already in it are never held. A day in its sending hours' time zone, or Pacific without. `off` turns it off. Off unless given.
 - `--exit-tags <string>` Tags that keep people out, separated by commas, like paid,booked. It does not start for anybody with one, and anybody in it leaves when one is added, with what it had waiting called off. `none` clears them.
-- `--on-finish-tag <string>` Tag people when their run of this automation ends, like bf_eligible, so an automation started by that tag picks them up. Only runs that end from now on are tagged. `none` turns it off.
+- `--on-finish-tag <string>` Tag people when their run of this automation ends, like finished, so an automation started by that tag picks them up. Only runs that end from now on are tagged. `none` turns it off.
 - `--on-finish-if <string>` Whose ends get --on-finish-tag: never_replied (nothing came in from them during the run, or in the day after it ended, so they are tagged a day after they finish; the default), replied, or any.
 - `--hours <string>` Only send between these times, like 08:00-18:00 or 9am-5pm. A message due outside them waits until they open; what starts it still starts it at any time.
 - `--time-zone <string>` The zone --hours are in, like America/Chicago. Eastern (America/New_York) unless given.
@@ -1228,7 +1258,7 @@ Change an automation. Pass only what changes: --name, --from, --stop-on-reply, -
 - `--skip-texted-hours <string>` A list or tag automation leaves out anybody this project texted in the last this many hours (1 to 720), or has a text on its way to, so a second campaign does not text them again the same day. `off` turns it off. Off unless given.
 - `--first-per-day <string>` At most this many people a day (1 to 100000) get its first message; the rest wait for the next day, in the order they joined. Follow-ups to people already in it are never held. A day in its sending hours' time zone, or Pacific without. `off` turns it off. Off unless given.
 - `--exit-tags <string>` Tags that keep people out, separated by commas, like paid,booked. It does not start for anybody with one, and anybody in it leaves when one is added, with what it had waiting called off. `none` clears them.
-- `--on-finish-tag <string>` Tag people when their run of this automation ends, like bf_eligible, so an automation started by that tag picks them up. Only runs that end from now on are tagged. `none` turns it off.
+- `--on-finish-tag <string>` Tag people when their run of this automation ends, like finished, so an automation started by that tag picks them up. Only runs that end from now on are tagged. `none` turns it off.
 - `--reply-rules <string>` What it answers at once when somebody it texted writes back: a JSON array of rules, @file.json, or none. Each rule is {"name": "yes", "when": "yes" | "no" | "any_of", "words": [...] (any_of), "after_step": 1 (optional), "reply": "text"}. A stop never matches; each rule answers a person once.
 - `--on-finish-if <string>` Whose ends get --on-finish-tag: never_replied (nothing came in from them during the run, or in the day after it ended, so they are tagged a day after they finish; the default), replied, or any.
 - `--hours <string>` Only send between these times, like 08:00-18:00 or 9am-5pm. Keeps its zone and days unless you change them.
@@ -1409,4 +1439,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.84 f9cd12ba780f7516 -->
+<!-- mb skill 0.2.85 45f5428a0d7c7c59 -->
