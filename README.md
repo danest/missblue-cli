@@ -7,7 +7,7 @@ OpenCode, Cursor, Claude Desktop, and anything else that speaks MCP).
 
 This repository holds the official builds. The source is not public.
 
-Current version: **0.2.86**
+Current version: **0.2.87**
 
 ## Install
 
@@ -128,6 +128,7 @@ COMMANDS
                          --allow-duplicate  Send although the same text went there moments ago.
                          --manual           Send now like a person typing in the inbox: not held by the line's daily total. Opt-outs, blocks and the new-people limit still apply. Use for one-off human-initiated sends, not bulk.
                          --no-tag-links     Send this one's links as written, when the project tags links (`mb link-tagging`).
+                         --author           Who wrote it: ai, automated, or with an API key a project member's email (their name shows on it and the team analytics credit them). me sends it as your own. An AI agent's sends (the MCP server, Claude Code) are ai unless this says otherwise; MISS_BLUE_AUTHOR sets a default.
                          --wait             Wait until it is `sent`, `delivered` or `read`, then print it. Exits with an error if that has not happened in time.
                          --timeout          How long --wait waits: 90s, 5m. A minute by default, at most 10 minutes.
   threads              Conversations, most recent first. With --unreplied, who is waiting on a reply: their latest message came in and needs an answer (not a tapback, an auto-reply or a bare "ok" to a statement, nor somebody blocked, opted out or resolved).
@@ -468,6 +469,7 @@ COMMANDS
                          --time-zone        The zone --at was chosen in, like America/Chicago. Shown in the console.
                          --reply-window-hours How long a reply still counts as a reply to it. 1 to 720, 72 by default.
                          --skip-texted-hours Leave out anybody this project texted in the last this many hours (1 to 720), or has a text on its way to, as each comes to be sent: they are skipped, saying why. Off unless given.
+                         --exclude-tags     Leave out anybody carrying one of these tags (up to 20, separated by commas): skipped when it is drafted, saying which tag, and again as each comes to be sent, so somebody tagged later is left out too. For people who complained, asked for a refund, or already have a plan.
                          --text-b           An A/B test: version B of the message. --text is version A. Each person gets one.
                          --text-c           Version C, with --text-b, for an A/B test.
                          --versions         Versions B onward, for a test of up to ten (A to J) with --text as A: a JSON list of texts, like '["B", "C", "D"]'. Instead of --text-b/--text-c.

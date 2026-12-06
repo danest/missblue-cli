@@ -166,7 +166,10 @@ changes it, `off` turns it off). `--skip-texted-hours 24` also leaves out anybod
 texted in the last 24 hours, or has a text on its way to, so a second campaign does not text
 them again the same day; `mb announce --skip-texted-hours 24` does the same for an
 announcement, skipping them as each comes to be sent. `--exit-tags paid,booked` keeps anybody
-with one of those tags out, and takes them out the moment one is added. `mb setting --name
+with one of those tags out, takes them out the moment one is added, and stops anybody already
+in it who carries one before their next message. `mb announce --exclude-tags refund,complaint`
+leaves out anybody carrying one of those tags, when it is drafted and again as each text goes.
+Tag an outside list (refunds, chargebacks, active plans) with `mb tag` first. `mb setting --name
 one-automation-at-a-time --value on` keeps anybody partway through one automation out of
 list and tag automations until it finishes. Before tagging somebody, or when nothing went
 to them, `mb automation-status --handle +1555...` says which automations they are in, how
@@ -210,7 +213,7 @@ Finding what people said by meaning, not exact words: `mb meaning-search --q "no
 --per-person` lists who texted something that means it, closest first. Add `--check` to have an AI
 model keep only those that truly say it, each with why and whether they are still waiting on a
 reply (seconds; use it before building a list or tag). A check also searches other ways of saying
-it (the model writes up to four; add your own with `--also "I want my money back|refund me"`, or
+it (the model writes up to six, half saying what happened rather than the request; add your own with `--also "I want my money back|refund me"`, or
 `--no-expand` for only yours) and reads on while results keep matching, up to 1,000; it says how
 many it read and why it stopped. `--tag refund-asked --dry-run` says how many people it would tag;
 without `--dry-run` it tags them (starting any automation that listens for the tag). It runs on the organization's own OpenAI or
@@ -332,6 +335,10 @@ prints the script tag to paste before `</body>`. Nothing is sent.
   it only for one message the user asked to send now, never for a list, a loop or anything
   you are sending on your own. It still counts toward the day, and opt-outs, blocks and the
   new-people limit still apply.
+- What you send is marked as written by AI (`author: ai`): the inbox shows "AI" on it and
+  the team analytics count it under AI, not under the person whose login you use. When the
+  user dictated the words and wants it as theirs, pass `--author me`. With an API key, an
+  integration sending for a rep passes `--author <their email>`.
 - The server honours STOP and other opt-outs. A refused send to somebody who opted out
   is final: do not retry it from another number. If they write back afterwards, you may
   answer them one to one with `mb send`; campaigns and automations still skip
@@ -421,6 +428,7 @@ Send an iMessage.
 - `--allow-duplicate` Send although the same text went there moments ago.
 - `--manual` Send now like a person typing in the inbox: not held by the line's daily total. Opt-outs, blocks and the new-people limit still apply. Use for one-off human-initiated sends, not bulk.
 - `--no-tag-links` Send this one's links as written, when the project tags links (`mb link-tagging`).
+- `--author <string>` Who wrote it: ai, automated, or with an API key a project member's email (their name shows on it and the team analytics credit them). me sends it as your own. An AI agent's sends (the MCP server, Claude Code) are ai unless this says otherwise; MISS_BLUE_AUTHOR sets a default.
 - `--wait <string>` Wait until it is `sent`, `delivered` or `read`, then print it. Exits with an error if that has not happened in time.
 - `--timeout <string>` How long --wait waits: 90s, 5m. A minute by default, at most 10 minutes.
 
@@ -1100,6 +1108,7 @@ Draft an announcement (one message to many people) and preview it. Sends nothing
 - `--time-zone <string>` The zone --at was chosen in, like America/Chicago. Shown in the console.
 - `--reply-window-hours <number>` How long a reply still counts as a reply to it. 1 to 720, 72 by default.
 - `--skip-texted-hours <number>` Leave out anybody this project texted in the last this many hours (1 to 720), or has a text on its way to, as each comes to be sent: they are skipped, saying why. Off unless given.
+- `--exclude-tags <string>` Leave out anybody carrying one of these tags (up to 20, separated by commas): skipped when it is drafted, saying which tag, and again as each comes to be sent, so somebody tagged later is left out too. For people who complained, asked for a refund, or already have a plan.
 - `--text-b <string>` An A/B test: version B of the message. --text is version A. Each person gets one.
 - `--text-c <string>` Version C, with --text-b, for an A/B test.
 - `--versions <string>` Versions B onward, for a test of up to ten (A to J) with --text as A: a JSON list of texts, like '["B", "C", "D"]'. Instead of --text-b/--text-c.
@@ -1447,4 +1456,4 @@ Take a tag off somebody.
 
 Serve every command above as MCP tools over stdio. `--project <id>` pins the project for that agent.
 
-<!-- mb skill 0.2.86 e88eb8ee96c28184 -->
+<!-- mb skill 0.2.87 d84566ace3f19be0 -->
